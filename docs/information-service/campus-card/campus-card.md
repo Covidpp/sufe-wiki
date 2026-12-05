@@ -2,6 +2,7 @@
 category: 信息服务
 subcategory: 校园卡
 title: 校园一卡通业务办理与服务时间
+nav: 校园卡
 contributors:
   - Covidpp
 updated: 2026-12-05
@@ -11,6 +12,9 @@ tags:
   - 校园卡
   - 武东路校区
   - 中山北一路校区
+official_links:
+  - label: 上海财经大学网络信息中心 - 学生服务
+    url: https://nic.sufe.edu.cn/_t579/11637/list.htm
 ---
 
 ## 校园卡用途

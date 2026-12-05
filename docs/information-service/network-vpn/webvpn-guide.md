@@ -2,6 +2,7 @@
 category: 信息服务
 subcategory: 校园网与 WebVPN
 title: 校外访问与 WebVPN 使用指南
+nav: 校园网与 WebVPN
 contributors:
   - Covidpp
 updated: 2026-12-05
@@ -11,6 +12,11 @@ tags:
   - 校外访问
   - CARSI
   - 校园网
+official_links:
+  - label: 上海财经大学网络信息中心 - VPN 服务说明
+    url: https://nic.sufe.edu.cn/df/08/c19675a253704/page.htm
+  - label: 上海财经大学图书馆 - 校外访问指引
+    url: https://lib.sufe.edu.cn/8300/list.htm
 ---
 
 ## 概述

@@ -2,6 +2,7 @@
 category: 本科生学习
 subcategory: 转专业与辅修
 title: 转专业与辅修指南
+nav: 转专业与辅修
 contributors:
   - Covidpp
 updated: 2026-12-05
@@ -11,6 +12,9 @@ tags:
   - 辅修
   - 大一
   - 学分互认
+official_links:
+  - label: 上海财经大学官方网站（关注教务处通知）
+    url: https://www.sufe.edu.cn
 ---
 
 ## 转专业考试时间

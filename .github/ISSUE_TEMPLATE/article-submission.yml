@@ -8,10 +8,13 @@ body:
     attributes:
       label: 大分区（category）
       options:
+        - 学校简介
+        - 信息服务
         - 本科生学习
         - 研究生学习
         - 生活服务
-        - 信息服务
+        - 校园文化
+        - 个人成长
     validations:
       required: true
   - type: input
@@ -32,7 +35,7 @@ body:
     id: contributors
     attributes:
       label: 贡献者（contributors）
-      placeholder: 填写 GitHub ID、昵称或「匿名」，多人请用逗号分隔
+      placeholder: 填写你自己的 GitHub ID（或昵称、「匿名」），多人请用逗号分隔
     validations:
       required: true
   - type: textarea

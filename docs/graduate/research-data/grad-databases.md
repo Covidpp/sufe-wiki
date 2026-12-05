@@ -2,6 +2,7 @@
 category: 研究生学习
 subcategory: 科研与数据资源
 title: 经管科研常用数据库与访问方式
+nav: 科研与数据资源
 contributors:
   - Covidpp
 updated: 2026-12-05
@@ -12,6 +13,11 @@ tags:
   - Wind
   - Bloomberg
   - 数据库
+official_links:
+  - label: 上海财经大学图书馆首页
+    url: https://lib.sufe.edu.cn/
+  - label: 图书馆数字资源校外访问说明
+    url: https://lib.sufe.edu.cn/8300/list.htm
 ---
 
 ## 高频与特色数据库一览

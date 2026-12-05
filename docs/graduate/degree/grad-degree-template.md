@@ -2,6 +2,7 @@
 category: 研究生学习
 subcategory: 培养与学位
 title: 硕博培养与论文答辩流程（待社区共建）
+nav: 培养与学位
 contributors:
   - Covidpp
 updated: 2026-12-05
@@ -10,6 +11,9 @@ tags:
   - 研究生
   - 学位论文
   - 共建词条
+official_links:
+  - label: 上海财经大学官方网站
+    url: https://www.sufe.edu.cn
 ---
 
 ## 词条说明

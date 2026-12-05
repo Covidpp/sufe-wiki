@@ -2,6 +2,7 @@
 category: 本科生学习
 subcategory: 选课与教务
 title: 选课与教务指南（待社区共建）
+nav: 选课与教务
 contributors:
   - Covidpp
 updated: 2026-12-05
@@ -10,6 +11,9 @@ tags:
   - 选课
   - 教务
   - 共建词条
+official_links:
+  - label: 上海财经大学官方网站
+    url: https://www.sufe.edu.cn
 ---
 
 ## 词条说明

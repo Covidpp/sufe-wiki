@@ -2,6 +2,7 @@
 category: 学校简介
 subcategory: 学校概况
 title: 上海财经大学概况
+nav: 学校概况
 contributors:
   - Covidpp
 updated: 2026-12-05
@@ -11,6 +12,9 @@ tags:
   - 双一流
   - 211
   - 校训
+official_links:
+  - label: 上海财经大学官方网站
+    url: https://www.sufe.edu.cn
 ---
 
 ## 历史沿革

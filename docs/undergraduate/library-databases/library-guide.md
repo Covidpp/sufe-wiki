@@ -2,6 +2,7 @@
 category: 本科生学习
 subcategory: 图书馆与数据库
 title: 英贤图书馆入馆、开放时间与空间使用
+nav: 图书馆与数据库
 contributors:
   - Covidpp
 updated: 2026-12-05
@@ -11,6 +12,11 @@ tags:
   - 自习室
   - 开放时间
   - 武川路校区
+official_links:
+  - label: 上海财经大学图书馆官网
+    url: https://lib.sufe.edu.cn/
+  - label: 校园设施介绍 - 图书馆
+    url: https://intlstu.sufe.edu.cn/ch/2d/fd/c12468a208381/page.htm
 ---
 
 ## 馆舍概况

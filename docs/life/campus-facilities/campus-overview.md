@@ -2,6 +2,7 @@
 category: 生活服务
 subcategory: 校区与设施
 title: 上海财经大学各校区位置概览
+nav: 校区与设施
 contributors:
   - Covidpp
 updated: 2026-12-05
@@ -11,6 +12,9 @@ tags:
   - 武川路校区
   - 武东路校区
   - 中山北一路校区
+official_links:
+  - label: 上海财经大学官方网站
+    url: https://www.sufe.edu.cn
 ---
 
 ## 校情简介

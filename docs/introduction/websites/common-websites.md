@@ -2,6 +2,7 @@
 category: 学校简介
 subcategory: 常用网站
 title: 上财常用官方网站入口汇总
+nav: 常用网站
 contributors:
   - Covidpp
 updated: 2026-12-05
@@ -11,6 +12,11 @@ tags:
   - 门户
   - 图书馆
   - 网信中心
+official_links:
+  - label: 上海财经大学官方网站
+    url: https://www.sufe.edu.cn
+  - label: 上海财经大学图书馆
+    url: https://lib.sufe.edu.cn/
 ---
 
 ## 核心校级网站
