@@ -3,7 +3,7 @@ category: 学校简介
 subcategory: 常用网站
 title: 上财常用官方网站入口汇总
 contributors:
-  - sufe-wiki-init
+  - Covidpp
 updated: 2026-12-05
 summary: 整理上海财经大学常用官方网站入口，便于新生与在校师生快速定位核心系统。
 tags:

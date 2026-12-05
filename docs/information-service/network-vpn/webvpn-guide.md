@@ -3,8 +3,7 @@ category: 信息服务
 subcategory: 校园网与 WebVPN
 title: 校外访问与 WebVPN 使用指南
 contributors:
-  - sufe-wiki-init
-  - 网信服务整理组
+  - Covidpp
 updated: 2026-12-05
 summary: 汇总上海财经大学 WebVPN 浏览器端、VPN 客户端及 CARSI 校外访问校内系统与图书馆数字资源的标准方式。
 tags:

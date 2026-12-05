@@ -3,7 +3,7 @@ category: 本科生学习
 subcategory: 选课与教务
 title: 选课与教务指南（待社区共建）
 contributors:
-  - sufe-wiki-init
+  - Covidpp
 updated: 2026-12-05
 summary: 本科生选课规则、培养方案查询与学业事务的标准框架，欢迎熟悉教务流程的同学提交 PR 完善。
 tags:

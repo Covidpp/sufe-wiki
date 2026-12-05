@@ -3,7 +3,7 @@ category: 信息服务
 subcategory: 校园卡
 title: 校园一卡通业务办理与服务时间
 contributors:
-  - sufe-wiki-init
+  - Covidpp
 updated: 2026-12-05
 summary: 整理校园一卡通人工窗口办理地点、开放时间及咨询电话。
 tags:

@@ -3,8 +3,7 @@ category: 研究生学习
 subcategory: 科研与数据资源
 title: 经管科研常用数据库与访问方式
 contributors:
-  - sufe-wiki-init
-  - 经管数据协作者
+  - Covidpp
 updated: 2026-12-05
 summary: 梳理上财图书馆高频经管金融数据库与特色资源，区分校外 VPN/CARSI 访问、账号申请及指定终端访问规则。
 tags:

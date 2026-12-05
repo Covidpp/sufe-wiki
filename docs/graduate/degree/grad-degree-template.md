@@ -3,7 +3,7 @@ category: 研究生学习
 subcategory: 培养与学位
 title: 硕博培养与论文答辩流程（待社区共建）
 contributors:
-  - sufe-wiki-init
+  - Covidpp
 updated: 2026-12-05
 summary: 研究生选课、开题、盲审、答辩与奖助学金申请指引框架，欢迎在读硕博同学补充各学院实操经验。
 tags:

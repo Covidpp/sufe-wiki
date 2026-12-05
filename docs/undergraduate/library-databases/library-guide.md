@@ -3,8 +3,7 @@ category: 本科生学习
 subcategory: 图书馆与数据库
 title: 英贤图书馆入馆、开放时间与空间使用
 contributors:
-  - sufe-wiki-init
-  - 图书馆资料整理
+  - Covidpp
 updated: 2026-12-05
 summary: 介绍上海财经大学英贤图书馆位置、入馆方式、常规及延时学习区开放时间与参考咨询渠道。
 tags:

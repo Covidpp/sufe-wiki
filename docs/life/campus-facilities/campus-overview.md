@@ -3,7 +3,7 @@ category: 生活服务
 subcategory: 校区与设施
 title: 上海财经大学各校区位置概览
 contributors:
-  - sufe-wiki-init
+  - Covidpp
 updated: 2026-12-05
 summary: 汇总上财国定路、武川路、武东路及中山北一路（369）校区地址与代表性设施。
 tags:

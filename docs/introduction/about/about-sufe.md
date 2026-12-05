@@ -3,7 +3,7 @@ category: 学校简介
 subcategory: 学校概况
 title: 上海财经大学概况
 contributors:
-  - sufe-wiki-init
+  - Covidpp
 updated: 2026-12-05
 summary: 上海财经大学的历史沿革、办学定位、校训与校区分布总览，便于新生与访客快速建立整体认知。
 tags:

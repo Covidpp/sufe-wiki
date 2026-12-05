@@ -380,7 +380,7 @@ const ARTICLES = [
     category: '学校简介',
     subcategory: '学校概况',
     title: '上海财经大学概况',
-    contributors: ['sufe-wiki-init'],
+    contributors: ['Covidpp'],
     updated: '2026-12-05',
     tags: ['校史', '双一流', '211', '校训'],
     summary: '上海财经大学的历史沿革、办学定位、校训与校区分布总览，便于新生与访客快速建立整体认知。',
@@ -411,7 +411,7 @@ const ARTICLES = [
     category: '学校简介',
     subcategory: '常用网站',
     title: '上财常用官方网站入口汇总',
-    contributors: ['sufe-wiki-init'],
+    contributors: ['Covidpp'],
     updated: '2026-12-05',
     tags: ['官网', '门户', '图书馆', '网信中心'],
     summary: '整理上海财经大学常用官方网站入口，便于新生与在校师生快速定位核心系统。',
@@ -443,7 +443,7 @@ const ARTICLES = [
     category: '信息服务',
     subcategory: '校园网与 WebVPN',
     title: '校外访问与 WebVPN 使用指南',
-    contributors: ['sufe-wiki-init', '网信服务整理组'],
+    contributors: ['Covidpp'],
     updated: '2026-12-05',
     tags: ['WebVPN', '校外访问', 'CARSI', '校园网'],
     summary: '汇总上海财经大学 WebVPN 浏览器端、VPN 客户端及 CARSI 校外访问校内系统与图书馆数字资源的标准方式。',
@@ -486,7 +486,7 @@ const ARTICLES = [
     category: '信息服务',
     subcategory: '校园卡',
     title: '校园一卡通业务办理与服务时间',
-    contributors: ['sufe-wiki-init'],
+    contributors: ['Covidpp'],
     updated: '2026-12-05',
     tags: ['一卡通', '校园卡', '武东路校区', '中山北一路校区'],
     summary: '整理校园一卡通人工窗口办理地点、开放时间及咨询电话。',
@@ -508,7 +508,7 @@ const ARTICLES = [
     category: '本科生学习',
     subcategory: '图书馆与数据库',
     title: '英贤图书馆入馆、开放时间与空间使用',
-    contributors: ['sufe-wiki-init', '图书馆资料整理'],
+    contributors: ['Covidpp'],
     updated: '2026-12-05',
     tags: ['英贤图书馆', '自习室', '开放时间', '武川路校区'],
     summary: '介绍上海财经大学英贤图书馆位置、入馆方式、常规及延时学习区开放时间与参考咨询渠道。',
@@ -537,7 +537,7 @@ const ARTICLES = [
     category: '本科生学习',
     subcategory: '选课与教务',
     title: '选课与教务指南（待社区共建）',
-    contributors: ['sufe-wiki-init'],
+    contributors: ['Covidpp'],
     updated: '2026-12-05',
     tags: ['选课', '教务', '共建词条'],
     summary: '本科生选课规则、培养方案查询与学业事务的标准框架，欢迎熟悉教务流程的同学提交 PR 完善。',
@@ -559,7 +559,7 @@ const ARTICLES = [
     category: '研究生学习',
     subcategory: '科研与数据资源',
     title: '经管科研常用数据库与访问方式',
-    contributors: ['sufe-wiki-init', '经管数据协作者'],
+    contributors: ['Covidpp'],
     updated: '2026-12-05',
     tags: ['WRDS', 'Capital IQ', 'Wind', 'Bloomberg', '数据库'],
     summary: '梳理上财图书馆高频经管金融数据库与特色资源，区分校外 VPN/CARSI 访问、账号申请及指定终端访问规则。',
@@ -589,7 +589,7 @@ const ARTICLES = [
     category: '研究生学习',
     subcategory: '培养与学位',
     title: '硕博培养与论文答辩流程（待社区共建）',
-    contributors: ['sufe-wiki-init'],
+    contributors: ['Covidpp'],
     updated: '2026-12-05',
     tags: ['研究生', '学位论文', '共建词条'],
     summary: '研究生选课、开题、盲审、答辩与奖助学金申请指引框架，欢迎在读硕博同学补充各学院实操经验。',
@@ -610,7 +610,7 @@ const ARTICLES = [
     category: '生活服务',
     subcategory: '校区与设施',
     title: '上海财经大学各校区位置概览',
-    contributors: ['sufe-wiki-init'],
+    contributors: ['Covidpp'],
     updated: '2026-12-05',
     tags: ['国定路校区', '武川路校区', '武东路校区', '中山北一路校区'],
     summary: '汇总上财国定路、武川路、武东路及中山北一路（369）校区地址与代表性设施。',
@@ -970,7 +970,7 @@ tags:
 | category | 必填 | 大分区，需与侧边栏一级分区一致 |
 | subcategory | 必填 | 小分区，对应侧边栏二级条目 |
 | title | 必填 | 标题，说明「是什么 + 解决什么问题」 |
-| contributors | 必填 | GitHub ID 或「匿名」 |
+| contributors | 必填 | 填写**你自己的** GitHub ID（或昵称 / 「匿名」），请勿代填他人 |
 | updated | 必填 | 最后更新日期，格式 YYYY-MM-DD |
 | summary | 推荐 | 摘要，用于首页与搜索结果显示 |
 | tags | 可选 | 关键词，便于检索 |
@@ -1059,8 +1059,8 @@ function viewSubmit() {
         <div class="field"><label>标题 <span class="hintx">· 说明是什么 + 解决什么问题</span></label>
           <input id="fTitle" type="text" value="${esc(draft.title)}" placeholder="例如：武川路校区自习室与研讨间预约" /></div>
         <div class="row2">
-          <div class="field"><label>贡献者 <span class="hintx">· 逗号分隔</span></label>
-            <input id="fCon" type="text" value="${esc(draft.contributors)}" placeholder="your-github-id, 匿名" /></div>
+          <div class="field"><label>贡献者 <span class="hintx">· 填你自己的 GitHub ID</span></label>
+            <input id="fCon" type="text" value="${esc(draft.contributors)}" placeholder="your-github-id" /></div>
           <div class="field"><label>标签 <span class="hintx">· 可选</span></label>
             <input id="fTag" type="text" value="${esc(draft.tags)}" placeholder="图书馆, 预约" /></div>
         </div>
