@@ -1,0 +1,50 @@
+name: 词条投稿 / 内容修正
+description: 向 SUFE Wiki 提交新词条或修正现有校园信息
+title: "[投稿] "
+labels: ["contribution"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 大分区（category）
+      options:
+        - 本科生学习
+        - 研究生学习
+        - 生活服务
+        - 信息服务
+    validations:
+      required: true
+  - type: input
+    id: subcategory
+    attributes:
+      label: 小分区（subcategory）
+      placeholder: 例如：校园网与 WebVPN、图书馆与数据库
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: 标题（title）
+      placeholder: 简明概括词条主题
+    validations:
+      required: true
+  - type: input
+    id: contributors
+    attributes:
+      label: 贡献者（contributors）
+      placeholder: 填写 GitHub ID、昵称或「匿名」，多人请用逗号分隔
+    validations:
+      required: true
+  - type: textarea
+    id: body
+    attributes:
+      label: 正文（Markdown）
+      description: 建议从二级标题 ## 开始撰写，并附上官方来源链接
+      placeholder: |
+        ## 概述
+
+        ## 操作步骤
+
+        ## 参考来源
+    validations:
+      required: true

@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUFE Wiki · 上海财经大学校园百科</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sufe: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#0b3b75',
+              900: '#002c5c',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #f8fafc; color: #0f172a; }
+    .wiki-prose h2 {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: #002c5c;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #dbeafe;
+      scroll-margin-top: 5.5rem;
+    }
+    .wiki-prose h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #0b3b75;
+      margin-top: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .wiki-prose p {
+      line-height: 1.8;
+      margin-bottom: 0.9rem;
+      color: #334155;
+    }
+    .wiki-prose ul, .wiki-prose ol {
+      margin-bottom: 1rem;
+      padding-left: 1.4rem;
+      color: #334155;
+    }
+    .wiki-prose ul { list-style-type: disc; }
+    .wiki-prose ol { list-style-type: decimal; }
+    .wiki-prose li { margin-bottom: 0.4rem; line-height: 1.75; }
+    .wiki-prose a {
+      color: #1d4ed8;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .wiki-prose a:hover { color: #002c5c; }
+    .wiki-prose blockquote {
+      border-left: 4px solid #2563eb;
+      background: #eff6ff;
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.1rem 0;
+      color: #1e3a8a;
+    }
+    .wiki-prose code {
+      background: #eff6ff;
+      color: #1e40af;
+      padding: 0.12rem 0.4rem;
+      border-radius: 0.3rem;
+      font-size: 0.875em;
+    }
+    .wiki-prose pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 0.65rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+    .wiki-prose pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .wiki-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0;
+      font-size: 0.92rem;
+    }
+    .wiki-prose th {
+      background: #eff6ff;
+      color: #002c5c;
+      font-weight: 600;
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #bfdbfe;
+    }
+    .wiki-prose td {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+    }
+    .wiki-prose tr:nth-child(even) td { background: #f8fafc; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sufe-100 selection:text-sufe-900">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur border-b border-sufe-100 shadow-sm">
+    <div class="max-w-screen-2xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" type="button" aria-label="打开菜单"
+          class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-sufe-50 hover:text-sufe-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sufe-800 to-sufe-500 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </span>
+          <div class="text-left">
+            <div class="font-bold text-sufe-900 text-base leading-tight tracking-tight">SUFE Wiki</div>
+            <div class="text-[11px] text-sufe-600 font-medium hidden sm:block">上海财经大学校园百科</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Search trigger -->
+      <button id="openSearchBtn" type="button"
+        class="flex-1 max-w-xs sm:max-w-sm flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-sufe-50/80 hover:bg-sufe-100/70 border border-sufe-200/80 text-sm text-slate-500 transition">
+        <span class="flex items-center gap-2 truncate">
+          <svg class="w-4 h-4 text-sufe-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+          </svg>
+          <span class="truncate">搜索词条、分区或贡献者...</span>
+        </span>
+        <kbd class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[11px] font-mono bg-white text-sufe-700 border border-sufe-200 rounded">⌘K</kbd>
+      </button>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="主导航">
+        <button data-nav="home" type="button" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition">首页</button>
+        <button data-nav="quicknav" type="button" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition">快速导航</button>
+        <button data-nav="wiki" type="button" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition">百科词条</button>
+        <button data-nav="contributing" type="button" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition">投稿规范</button>
+        <button data-nav="builder" type="button"
+          class="ml-1 px-3.5 py-2 rounded-lg text-sm font-semibold bg-sufe-800 text-white hover:bg-sufe-700 transition shadow-sm">
+          + 在线投稿
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobileDrawerBackdrop" class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs"></div>
+    <aside class="relative w-72 max-w-[85vw] h-full bg-white shadow-xl flex flex-col">
+      <div class="h-16 px-4 flex items-center justify-between border-b border-sufe-100">
+        <span class="font-bold text-sufe-900">SUFE Wiki 导航</span>
+        <button id="closeMobileDrawerBtn" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-sufe-50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-3 border-b border-sufe-100 grid grid-cols-2 gap-2">
+        <button data-nav="home" type="button" class="mobile-nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-sufe-50 text-sufe-800 text-left">首页</button>
+        <button data-nav="quicknav" type="button" class="mobile-nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-sufe-50 text-sufe-800 text-left">快速导航</button>
+        <button data-nav="wiki" type="button" class="mobile-nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-sufe-50 text-sufe-800 text-left">百科词条</button>
+        <button data-nav="contributing" type="button" class="mobile-nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-sufe-50 text-sufe-800 text-left">投稿规范</button>
+        <button data-nav="builder" type="button" class="mobile-nav-btn col-span-2 px-3 py-2 rounded-lg text-sm font-semibold bg-sufe-800 text-white text-center">+ 在线投稿生成器</button>
+      </div>
+      <div id="mobileSidebarTree" class="flex-1 overflow-y-auto p-3 custom-scroll"></div>
+    </aside>
+  </div>
+
+  <!-- Main Content Area -->
+  <main id="appMain" class="flex-1"></main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-sufe-100 mt-auto">
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-sufe-900">SUFE Wiki</span>
+        <span>·</span>
+        <span>厚德博学，经济匡时 · 蓝白主题校园知识库</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>内容分层参考 <a href="https://sjtu.wiki/" target="_blank" rel="noopener noreferrer" class="text-sufe-600 hover:underline">SJTU Wiki</a></span>
+        <button id="footerContribBtn" type="button" class="text-sufe-600 hover:underline">投稿规范</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 px-4">
+    <div id="searchBackdrop" class="absolute inset-0 bg-sufe-900/35 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-sufe-200 overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-sufe-100">
+        <svg class="w-5 h-5 text-sufe-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+        </svg>
+        <input id="searchInput" type="text" placeholder="输入关键词搜索大分区、小分区、标题、贡献者或正文..."
+          class="w-full text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none" />
+        <button id="closeSearchBtn" type="button" class="px-2 py-1 text-xs font-mono text-slate-500 bg-slate-100 hover:bg-slate-200 rounded">ESC</button>
+      </div>
+      <div id="searchResults" class="max-h-96 overflow-y-auto p-2 custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-sufe-900 text-white text-sm font-medium shadow-lg transition">
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      {
+        id: 'undergraduate',
+        name: '本科生学习',
+        icon: '📖',
+        desc: '选课教务、英贤图书馆与学术数据库、学习资源与学业发展指引。',
+        subcategories: ['图书馆与数据库', '选课与教务']
+      },
+      {
+        id: 'graduate',
+        name: '研究生学习',
+        icon: '📚',
+        desc: '经管科研数据库（WRDS / Capital IQ / Wind）、学位论文与培养流程。',
+        subcategories: ['科研与数据资源', '培养与学位']
+      },
+      {
+        id: 'life',
+        name: '生活服务',
+        icon: '🏠',
+        desc: '国定/武川/武东/中山北一路四大校区分布、校园卡业务与日常设施。',
+        subcategories: ['校区与设施', '校园卡与后勤']
+      },
+      {
+        id: 'information-service',
+        name: '信息服务',
+        icon: '🌍',
+        desc: '统一身份认证、WebVPN 校外访问、CARSI 文献认证与常用校内网站导航。',
+        subcategories: ['校园网与 WebVPN', '常用网站导航']
+      }
+    ];
+
+    const INITIAL_ARTICLES = [
+      {
+        id: 'webvpn-guide',
+        category: '信息服务',
+        subcategory: '校园网与 WebVPN',
+        title: '校外访问与 WebVPN 使用指南',
+        contributors: ['sufe-wiki-init', '网信服务整理组'],
+        updated: '2026-12-05',
+        tags: ['WebVPN', '校外访问', 'CARSI', '校园网'],
+        summary: '汇总上海财经大学 WebVPN 浏览器端、VPN 客户端及 CARSI 校外访问校内系统与图书馆数字资源的标准方式。',
+        officialLinks: [
+          { label: '上海财经大学网络信息中心 - VPN 服务说明', url: 'https://nic.sufe.edu.cn/df/08/c19675a253704/page.htm' },
+          { label: '上海财经大学图书馆 - 校外访问指引', url: 'https://lib.sufe.edu.cn/8300/list.htm' }
+        ],
+        markdown: `## 概述
+
+当师生身处校外公网环境，需要访问仅限校园网 IP 开放的校内应用系统或图书馆数字文献资源时，可通过学校提供的 **WebVPN**、**VPN 客户端** 或 **CARSI-Shibboleth** 三种方式安全接入。
+
+## 方式一：浏览器端 WebVPN（最快捷）
+
+1. 打开浏览器访问 [https://webvpn.sufe.edu.cn](https://webvpn.sufe.edu.cn)。
+2. 页面将自动跳转至上海财经大学统一身份认证登录页，支持**上财门户账号密码**、**扫码**或**短信验证码**登录。
+3. 登录成功后，在资源导航页直接点击目标校内系统或数据库即可访问，无需安装额外软件。
+
+## 方式二：VPN 客户端访问
+
+如需稳定访问部分学术数据库，可前往网络与信息技术中心查看 VPN 客户端下载与设置说明。安装并登录上财统一身份认证账号后，使用方式与校内校园网一致。
+
+## 方式三：CARSI-Shibboleth 文献认证
+
+1. 在校外打开目标数据库网站，找到机构登录（Institutional Login / Shibboleth / CARSI）入口。
+2. 选择或输入学校名称 **上海财经大学** 或 **Shanghai University of Finance and Economics**。
+3. 跳转后使用上财门户账号与密码完成认证即可使用。
+
+## 使用承诺与故障咨询
+
+> 根据学校网络与信息技术中心规定：账号仅限本人用于教学与科研，严禁转借他人或恶意批量下载图书馆文献数据。
+
+| 服务项目 | 联系电话 | 服务时间 |
+| :--- | :--- | :--- |
+| 校园网络咨询 | 021-65903892 | 工作日 8:00–22:00；节假日 9:00–21:00 |
+| 应用系统 / VPN 登录问题 | 021-65903201 / 021-65903801 | 工作日 8:00–17:00 |
+| 服务邮箱与地点 | nitc@sufe.edu.cn | 国定路校区教育技术中心大楼 4 楼 |`
+      },
+      {
+        id: 'common-websites',
+        category: '信息服务',
+        subcategory: '常用网站导航',
+        title: '上财常用官方网站入口汇总',
+        contributors: ['sufe-wiki-init'],
+        updated: '2026-12-05',
+        tags: ['官网', '门户', '图书馆', '网信中心'],
+        summary: '整理上海财经大学常用官方网站入口，便于新生与在校师生快速定位核心系统。',
+        officialLinks: [
+          { label: '上海财经大学官方网站', url: 'https://www.sufe.edu.cn' },
+          { label: '上海财经大学图书馆', url: 'https://lib.sufe.edu.cn/' }
+        ],
+        markdown: `## 核心校级网站
+
+| 站点名称 | 主要用途 | 官方入口 |
+| :--- | :--- | :--- |
+| 上海财经大学主页 | 学校新闻公告、院系导航、综合入口 | [www.sufe.edu.cn](https://www.sufe.edu.cn) |
+| 上海财经大学图书馆 | 馆藏检索、数据库导航、共享空间预约 | [lib.sufe.edu.cn](https://lib.sufe.edu.cn/) |
+| 图书馆虚拟咨询台 | 数据库访问故障、参考咨询在线提问 | [sufe.libanswers.com](https://sufe.libanswers.com) |
+| WebVPN 校外入口 | 校外浏览器免客户端访问校内资源 | [webvpn.sufe.edu.cn](https://webvpn.sufe.edu.cn) |
+| 网络与信息技术中心 | 校园网、邮箱、统一认证、一卡通服务说明 | [nic.sufe.edu.cn](https://nic.sufe.edu.cn/_t579/11637/list.htm) |
+
+## 欢迎补充
+
+教务系统、研究生管理信息系统、一网通办等具体细分业务入口，欢迎同学们通过 GitHub Pull Request 或「在线投稿」补充最新有效地址。`
+      },
+      {
+        id: 'library-guide',
+        category: '本科生学习',
+        subcategory: '图书馆与数据库',
+        title: '英贤图书馆入馆、开放时间与空间使用',
+        contributors: ['sufe-wiki-init', '图书馆资料整理'],
+        updated: '2026-12-05',
+        tags: ['英贤图书馆', '自习室', '开放时间', '武川路校区'],
+        summary: '介绍上海财经大学英贤图书馆位置、入馆方式、常规及延时学习区开放时间与参考咨询渠道。',
+        officialLinks: [
+          { label: '上海财经大学图书馆官网', url: 'https://lib.sufe.edu.cn/' },
+          { label: '校园设施介绍 - 图书馆', url: 'https://intlstu.sufe.edu.cn/ch/2d/fd/c12468a208381/page.htm' }
+        ],
+        markdown: `## 馆舍概况
+
+上海财经大学图书馆由主馆（**英贤图书馆**）与分馆组成。英贤图书馆坐落于**上海市杨浦区武川路 111 号（武川路校区）**，共七层，建筑面积 3 万余平方米，配备自习阅览座位 3000 余座，一至七层均设有阅览室或研讨室。
+
+## 入馆方式与开放时间
+
+- **入馆凭证**：刷校园卡或通过人脸识别通道入馆。
+- **常规开放时间**：周一至周日 **8:00 – 22:00**。
+- **延时学习区**：五楼个人学习空间、一楼书库可延时学习至 **24:00**（寒暑假及法定节假日安排请以图书馆官网最新通知为准）。
+
+## 咨询与反馈渠道
+
+- **虚拟咨询台**：[https://sufe.libanswers.com](https://sufe.libanswers.com)
+- **参考咨询电话**：021-65903451 / 021-659021116
+- **联系邮箱**：sufelib@mail.sufe.edu.cn`
+      },
+      {
+        id: 'undergrad-course-template',
+        category: '本科生学习',
+        subcategory: '选课与教务',
+        title: '选课与教务指南（待社区共建）',
+        contributors: ['sufe-wiki-init'],
+        updated: '2026-12-05',
+        tags: ['选课', '教务', '共建词条'],
+        summary: '本科生选课规则、培养方案查询与学业事务的标准框架，欢迎熟悉教务流程的同学提交 PR 完善。',
+        officialLinks: [
+          { label: '上海财经大学官方网站', url: 'https://www.sufe.edu.cn' }
+        ],
+        markdown: `## 词条说明
+
+本词条为 **本科生学习 / 选课与教务** 分区的初始占位模板。由于选课批次、通识学分要求与培养方案随年级更新较快，为避免过时或非官方信息误导，请贡献者结合教务处最新官方文件补充以下模块：
+
+## 建议补充内容
+
+1. **选课轮次与时间节点**：预选、正选、补退选的常规流程及教务系统入口。
+2. **培养方案与学分结构**：通识教育、学科基础、专业必修与选修学分查询方式。
+3. **常见教务事务**：缓考、重修、辅修/双学位及转专业申请的官方通知出处。
+
+> 点击顶部导航栏「**+ 在线投稿**」即可直接按标准字段撰写本词条并导出 Markdown 文件。`
+      },
+      {
+        id: 'grad-databases',
+        category: '研究生学习',
+        subcategory: '科研与数据资源',
+        title: '经管科研常用数据库与访问方式',
+        contributors: ['sufe-wiki-init', '经管数据协作者'],
+        updated: '2026-12-05',
+        tags: ['WRDS', 'Capital IQ', 'Wind', 'Bloomberg', '数据库'],
+        summary: '梳理上财图书馆高频经管金融数据库与特色资源，区分校外 VPN/CARSI 访问、账号申请及指定终端访问规则。',
+        officialLinks: [
+          { label: '上海财经大学图书馆首页', url: 'https://lib.sufe.edu.cn/' },
+          { label: '图书馆数字资源校外访问说明', url: 'https://lib.sufe.edu.cn/8300/list.htm' }
+        ],
+        markdown: `## 高频与特色数据库一览
+
+上海财经大学图书馆拥有丰富的经管与社科文献及金融实证数据库资源：
+
+| 类别 | 代表数据库 |
+| :--- | :--- |
+| 高频金融实证库 | WRDS（CRSP、Compustat、Ratings Xpress 标普评级）、Capital IQ |
+| 新增与常用外文库 | Orbis 全球企业数据库、Morningstar Direct（晨星）、ScienceDirect、JSTOR、Springer |
+| 中文与校本特色库 | 中国知网（CNKI）、千村调查成果数据库、上海财经大学学位论文数据库、学术数据总库 |
+| 金融终端类 | Wind、Bloomberg、聚源、同花顺 |
+
+## 访问权限分级说明
+
+1. **VPN / CARSI 校外访问**：多数中外文期刊与综合数据库支持通过 WebVPN、VPN 客户端或 CARSI 校外访问，具体名单以图书馆页面附件为准。
+2. **账号密码申请访问**：**WRDS** 与 **Capital IQ** 需先向图书馆申请账号密码方可使用，其中 Capital IQ 存在名额限制，详见图书馆数据库导航下方说明。
+3. **仅限指定终端访问**：**Wind、Bloomberg、聚源、同花顺** 等金融终端仅支持在学校指定终端访问，不支持校外直接登录。`
+      },
+      {
+        id: 'grad-degree-template',
+        category: '研究生学习',
+        subcategory: '培养与学位',
+        title: '硕博培养与论文答辩流程（待社区共建）',
+        contributors: ['sufe-wiki-init'],
+        updated: '2026-12-05',
+        tags: ['研究生', '学位论文', '共建词条'],
+        summary: '研究生选课、开题、盲审、答辩与奖助学金申请指引框架，欢迎在读硕博同学补充各学院实操经验。',
+        officialLinks: [
+          { label: '上海财经大学官方网站', url: 'https://www.sufe.edu.cn' }
+        ],
+        markdown: `## 词条说明
+
+本词条用于沉淀上海财经大学硕士、博士研究生的培养关键节点与材料清单。
+
+## 建议补充内容
+
+- 研究生选课与个人培养计划制定流程
+- 论文开题报告、中期考核、查重与盲审时间线
+- 学位论文排版规范及图书馆学位论文提交指引
+- 奖助学金、助研/助教岗位申请渠道与官方通知链接`
+      },
+      {
+        id: 'campus-overview',
+        category: '生活服务',
+        subcategory: '校区与设施',
+        title: '上海财经大学各校区位置概览',
+        contributors: ['sufe-wiki-init'],
+        updated: '2026-12-05',
+        tags: ['国定路校区', '武川路校区', '武东路校区', '中山北一路校区'],
+        summary: '汇总上财国定路、武川路、武东路及中山北一路（369）校区地址与代表性设施。',
+        officialLinks: [
+          { label: '上海财经大学官方网站', url: 'https://www.sufe.edu.cn' }
+        ],
+        markdown: `## 校情简介
+
+上海财经大学（Shanghai University of Finance and Economics，简称 **上财 / SUFE**）源于 1917 年南京高等师范学校创办的商科，1921 年迁址上海，现为教育部直属国家“双一流”与“211 工程”建设高校，校训为 **「厚德博学，经济匡时」**。
+
+## 校区与主要地标
+
+| 校区名称 | 地址 / 位置信息 | 代表设施与服务 |
+| :--- | :--- | :--- |
+| 国定路校区（主校区） | 上海市杨浦区国定路 777 号 | 教育技术中心大楼（4 楼设网信中心服务点）等主要教学行政区域 |
+| 武川路校区 | 上海市杨浦区武川路 111 号 | 英贤图书馆（主馆，七层建筑） |
+| 武东路校区 | 上海市杨浦区武东路 321 号 | 学生中心（设一卡通业务办理点）、国际文化交流学院等 |
+| 中山北一路校区（369 校区） | 上海市虹口区中山北一路 369 号 | 设一卡通定期业务办理窗口等 |
+
+> 校区之间通勤路线、校车时刻表及各食堂窗口测评欢迎同学们继续补充！`
+      },
+      {
+        id: 'campus-card',
+        category: '生活服务',
+        subcategory: '校园卡与后勤',
+        title: '校园一卡通业务办理与服务时间',
+        contributors: ['sufe-wiki-init'],
+        updated: '2026-12-05',
+        tags: ['一卡通', '校园卡', '武东路校区', '中山北一路校区'],
+        summary: '整理校园一卡通人工窗口办理地点、开放时间及咨询电话。',
+        officialLinks: [
+          { label: '上海财经大学网络信息中心 - 学生服务', url: 'https://nic.sufe.edu.cn/_t579/11637/list.htm' }
+        ],
+        markdown: `## 校园卡用途
+
+校园一卡通用于英贤图书馆门禁刷卡入馆、校内餐饮消费及多项校内身份核验场景。
+
+## 线下办理点与咨询电话
+
+- **咨询电话**：021-65904048
+- **武东路校区学生中心**：周一、周二、周四、周五 **8:30 – 16:00**
+- **中山北一路校区**：周三 **9:00 – 16:00**
+
+> 如遇寒暑假值班调整，请提前致电确认或查阅网络与信息技术中心微信服务号通知。`
+      }
+    ];
+
+    const CONTRIBUTING_TEMPLATE = `---
+category: 信息服务
+subcategory: 校园网与 WebVPN
+title: 校外访问与 WebVPN 使用指南
+contributors:
+  - your-github-id
+  - 匿名
+updated: 2026-12-05
+summary: 简述本文解决的问题与适用范围。
+tags:
+  - WebVPN
+  - 校外访问
+---
+
+## 概述
+
+简述该服务或流程的适用对象、核心用途及前置条件。
+
+## 操作步骤
+
+1. 第一步操作说明。
+2. 第二步操作说明。
+
+## 注意事项
+
+- 优先引用官方原文并标注出处链接。
+- 如内容具有时效性，请提醒读者以学校最新通知为准。`;
+
+    // Application State
+    const state = {
+      view: 'home', // 'home' | 'quicknav' | 'wiki' | 'contributing' | 'builder'
+      articles: [...INITIAL_ARTICLES],
+      activeArticleId: 'webvpn-guide',
+      wideLayout: false,
+      quickNavFilter: 'all',
+      builderPreviewMode: 'rendered', // 'rendered' | 'markdown'
+      draft: {
+        category: '信息服务',
+        subcategory: '校园网与 WebVPN',
+        title: '',
+        contributors: '',
+        tags: '',
+        markdown: '## 概述\n\n在这里撰写客观、清晰的校园经验或官方流程说明。\n\n## 操作步骤\n\n1. 步骤一\n2. 步骤二\n\n## 注意事项\n\n- 请附上官方来源链接，便于后续维护者核验。'
+      }
+    };
+
+    // Load saved custom drafts from localStorage safely
+    try {
+      const savedCustom = localStorage.getItem('sufe_wiki_custom_articles_v1');
+      if (savedCustom) {
+        const parsed = JSON.parse(savedCustom);
+        if (Array.isArray(parsed)) {
+          parsed.forEach(item => {
+            if (item && item.id && !state.articles.some(a => a.id === item.id)) {
+              state.articles.push(item);
+            }
+          });
+        }
+      }
+    } catch (e) {}
+
+    function saveCustomArticles() {
+      try {
+        const custom = state.articles.filter(a => a.isCustom);
+        localStorage.setItem('sufe_wiki_custom_articles_v1', JSON.stringify(custom));
+      } catch (e) {}
+    }
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toastText');
+      if (!el || !txt) return;
+      txt.textContent = message;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Clipboard helper with fallback
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg || '已复制到剪贴板');
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || '已复制到剪贴板');
+      } catch (e) {
+        showToast('复制失败，请手动选中复制');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Lightweight Markdown -> HTML renderer (supports headings, lists, tables, blockquotes, links, bold, inline code, code blocks)
+    function renderMarkdown(md) {
+      const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+      let inCode = false;
+      let inTable = false;
+      let tableHeaderDone = false;
+      let headingIdx = 0;
+
+      function closeLists() {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      }
+      function closeTable() {
+        if (inTable) { html += '</tbody></table>'; inTable = false; tableHeaderDone = false; }
+      }
+      function formatInline(text) {
+        let s = escapeHtml(text);
+        s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-slate-900">$1</strong>');
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        return s;
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (line.trim().startsWith('```')) {
+          closeLists(); closeTable();
+          if (!inCode) {
+            inCode = true;
+            html += '<pre><code>';
+          } else {
+            inCode = false;
+            html += '</code></pre>';
+          }
+          continue;
+        }
+        if (inCode) {
+          html += escapeHtml(line) + '\n';
+          continue;
+        }
+
+        const trimmed = line.trim();
+        if (!trimmed) {
+          closeLists(); closeTable();
+          continue;
+        }
+
+        // Table row
+        if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+          closeLists();
+          const cells = trimmed.slice(1, -1).split('|').map(c => c.trim());
+          if (cells.every(c => /^:?-{2,}:?$/.test(c))) {
+            continue;
+          }
+          if (!inTable) {
+            inTable = true;
+            tableHeaderDone = true;
+            html += '<div class="overflow-x-auto"><table><thead><tr>' +
+              cells.map(c => `<th>${formatInline(c)}</th>`).join('') +
+              '</tr></thead><tbody>';
+          } else {
+            html += '<tr>' + cells.map(c => `<td>${formatInline(c)}</td>`).join('') + '</tr>';
+          }
+          continue;
+        } else {
+          closeTable();
+        }
+
+        if (trimmed.startsWith('## ')) {
+          closeLists();
+          const title = trimmed.slice(3).trim();
+          const hid = `sec-${++headingIdx}`;
+          html += `<h2 id="${hid}">${formatInline(title)}</h2>`;
+          continue;
+        }
+        if (trimmed.startsWith('### ')) {
+          closeLists();
+          html += `<h3>${formatInline(trimmed.slice(4).trim())}</h3>`;
+          continue;
+        }
+        if (trimmed.startsWith('> ')) {
+          closeLists();
+          html += `<blockquote>${formatInline(trimmed.slice(2).trim())}</blockquote>`;
+          continue;
+        }
+        if (/^[-*]\s+/.test(trimmed)) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += `<li>${formatInline(trimmed.replace(/^[-*]\s+/, ''))}</li>`;
+          continue;
+        }
+        if (/^\d+\.\s+/.test(trimmed)) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) { html += '<ol>'; inOl = true; }
+          html += `<li>${formatInline(trimmed.replace(/^\d+\.\s+/, ''))}</li>`;
+          continue;
+        }
+
+        closeLists();
+        html += `<p>${formatInline(trimmed)}</p>`;
+      }
+      closeLists();
+      closeTable();
+      if (inCode) html += '</code></pre>';
+      return html;
+    }
+
+    function extractHeadings(md) {
+      const headings = [];
+      let idx = 0;
+      String(md || '').split('\n').forEach(line => {
+        const t = line.trim();
+        if (t.startsWith('## ')) {
+          headings.push({ id: `sec-${++idx}`, text: t.slice(3).trim() });
+        }
+      });
+      return headings;
+    }
+
+    function buildMarkdownFile(article) {
+      const contribs = (article.contributors && article.contributors.length ? article.contributors : ['匿名'])
+        .map(c => `  - ${c}`).join('\n');
+      const tagsBlock = article.tags && article.tags.length
+        ? `\ntags:\n${article.tags.map(t => `  - ${t}`).join('\n')}`
+        : '';
+      return `---\ncategory: ${article.category}\nsubcategory: ${article.subcategory}\ntitle: ${article.title}\ncontributors:\n${contribs}\nupdated: ${article.updated || '2026-12-05'}${tagsBlock}\n---\n\n${article.markdown.trim()}\n`;
+    }
+
+    function countChars(md) {
+      return String(md || '').replace(/\s+/g, '').length;
+    }
+
+    // Sidebar tree builder (shared by desktop & mobile)
+    function buildSidebarHTML(activeId) {
+      return CATEGORIES.map(cat => {
+        const catArticles = state.articles.filter(a => a.category === cat.name);
+        const subMap = {};
+        catArticles.forEach(a => {
+          if (!subMap[a.subcategory]) subMap[a.subcategory] = [];
+          subMap[a.subcategory].push(a);
+        });
+        const subEntries = Object.entries(subMap);
+        return `
+          <div class="mb-4">
+            <div class="flex items-center justify-between px-2 py-1.5 text-xs font-bold uppercase tracking-wider text-sufe-900 bg-sufe-50/90 rounded-lg border border-sufe-100">
+              <span>${cat.icon} ${escapeHtml(cat.name)}</span>
+              <span class="text-[11px] font-semibold text-sufe-600">${catArticles.length}</span>
+            </div>
+            <div class="mt-2 space-y-2.5 pl-1">
+              ${subEntries.map(([subName, items]) => `
+                <div>
+                  <div class="px-2 py-0.5 text-xs font-semibold text-slate-500">${escapeHtml(subName)}</div>
+                  <div class="mt-1 space-y-0.5">
+                    ${items.map(art => {
+                      const isActive = state.view === 'wiki' && art.id === activeId;
+                      return `
+                        <button type="button" data-article-id="${escapeHtml(art.id)}"
+                          class="sidebar-article-btn w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition flex items-center justify-between gap-2 ${isActive ? 'bg-sufe-800 text-white font-semibold shadow-xs' : 'text-slate-700 hover:bg-sufe-50 hover:text-sufe-800'}">
+                          <span class="truncate">${escapeHtml(art.title)}</span>
+                          ${art.isCustom ? '<span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-sufe-100 text-sufe-800">新</span>' : ''}
+                        </button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // View Renderers
+    function renderHomeView() {
+      const totalArticles = state.articles.length;
+      const totalSubcats = new Set(state.articles.map(a => `${a.category}::${a.subcategory}`)).size;
+      const totalContributors = new Set(state.articles.flatMap(a => a.contributors || [])).size;
+
+      return `
+        <section class="relative overflow-hidden bg-gradient-to-b from-sufe-50 via-white to-slate-50 border-b border-sufe-100">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-7">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-sufe-200 text-sufe-800 text-xs font-semibold shadow-xs mb-5">
+                  <span class="w-2 h-2 rounded-full bg-sufe-600"></span>
+                  <span>上海财经大学校园百科 · 蓝白主题</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-sufe-900 tracking-tight leading-tight">
+                  SUFE Wiki
+                  <span class="block text-2xl sm:text-3xl font-bold text-sufe-600 mt-2">厚德博学，经济匡时</span>
+                </h1>
+                <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                  面向上海财经大学师生的开放式校园知识库。参考 <span class="font-semibold text-sufe-800">SJTU Wiki</span> 的四层内容架构，系统整合本科生学习、研究生科研、校园生活与信息服务指南。
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                  <button type="button" data-go-wiki="webvpn-guide"
+                    class="px-5 py-2.5 rounded-xl bg-sufe-800 hover:bg-sufe-700 text-white font-semibold text-sm shadow-sm transition">
+                    开始浏览百科
+                  </button>
+                  <button type="button" data-nav="contributing"
+                    class="px-5 py-2.5 rounded-xl bg-white hover:bg-sufe-50 text-sufe-800 border border-sufe-200 font-semibold text-sm transition">
+                    查看投稿规范
+                  </button>
+                  <button type="button" data-nav="builder"
+                    class="px-5 py-2.5 rounded-xl bg-sufe-100/80 hover:bg-sufe-200/70 text-sufe-900 font-semibold text-sm transition">
+                    + 在线生成投稿 MD
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="bg-white rounded-2xl border border-sufe-200/80 shadow-md p-6">
+                  <div class="flex items-center justify-between border-b border-sufe-100 pb-3.5 mb-4">
+                    <span class="text-sm font-bold text-sufe-900">知识库结构概览</span>
+                    <span class="text-xs font-mono px-2 py-0.5 rounded bg-sufe-50 text-sufe-700">repo: sufe-wiki</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-3 text-center mb-5">
+                    <div class="p-3 rounded-xl bg-sufe-50/70 border border-sufe-100">
+                      <div class="text-2xl font-extrabold text-sufe-800">${CATEGORIES.length}</div>
+                      <div class="text-xs text-slate-500 mt-0.5">大分区</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-sufe-50/70 border border-sufe-100">
+                      <div class="text-2xl font-extrabold text-sufe-800">${totalSubcats}</div>
+                      <div class="text-xs text-slate-500 mt-0.5">小分区</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-sufe-50/70 border border-sufe-100">
+                      <div class="text-2xl font-extrabold text-sufe-800">${totalArticles}</div>
+                      <div class="text-xs text-slate-500 mt-0.5">收录词条</div>
+                    </div>
+                  </div>
+                  <div class="rounded-xl bg-sufe-50/60 border border-sufe-100 p-3.5 text-xs text-sufe-900 leading-relaxed">
+                    <span class="font-bold">ℹ️ 共建提示：</span>SUFE Wiki 采用开源协作模式，目前收录 ${totalContributors} 位贡献者整理的初始词条。校内政策与开放时间可能随学期变动，请同时核对学校官方最新通知。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Four Major Categories (matching sjtu.wiki) -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <div class="flex items-end justify-between mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-sufe-900">内容大分区</h2>
+              <p class="text-sm text-slate-500 mt-1">按「大分区 → 小分区 → 词条」三级分层组织，点击卡片进入对应分区阅读</p>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${CATEGORIES.map(cat => {
+              const items = state.articles.filter(a => a.category === cat.name);
+              const firstId = items[0] ? items[0].id : 'webvpn-guide';
+              const subNames = [...new Set(items.map(a => a.subcategory))];
+              return `
+                <button type="button" data-go-wiki="${escapeHtml(firstId)}"
+                  class="text-left group bg-white hover:bg-sufe-50/40 rounded-2xl border border-slate-200 hover:border-sufe-300 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                  <div>
+                    <div class="w-11 h-11 rounded-xl bg-sufe-50 border border-sufe-100 flex items-center justify-center text-2xl mb-4 group-hover:scale-105 transition">
+                      ${cat.icon}
+                    </div>
+                    <h3 class="text-lg font-bold text-sufe-900 group-hover:text-sufe-600 transition">${escapeHtml(cat.name)}</h3>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">${escapeHtml(cat.desc)}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                    ${subNames.map(s => `<span class="text-[11px] px-2 py-0.5 rounded-full bg-sufe-50 text-sufe-700 font-medium">${escapeHtml(s)}</span>`).join('')}
+                  </div>
+                </button>`;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Recent Articles -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-xl font-bold text-sufe-900">热门与最新词条</h2>
+            <button type="button" data-nav="wiki" class="text-sm font-semibold text-sufe-600 hover:text-sufe-800">查看全部词条 →</button>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            ${state.articles.slice(0, 6).map(art => `
+              <button type="button" data-go-wiki="${escapeHtml(art.id)}"
+                class="text-left bg-white hover:border-sufe-300 rounded-xl border border-slate-200 p-4 transition hover:shadow-sm">
+                <div class="flex items-center gap-2 text-xs mb-2">
+                  <span class="px-2 py-0.5 rounded-md bg-sufe-50 text-sufe-800 font-semibold">${escapeHtml(art.category)}</span>
+                  <span class="text-slate-400">/</span>
+                  <span class="text-slate-600 font-medium">${escapeHtml(art.subcategory)}</span>
+                </div>
+                <div class="font-bold text-slate-900 text-base">${escapeHtml(art.title)}</div>
+                <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${escapeHtml(art.summary || '')}</p>
+                <div class="mt-3 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>贡献者：${escapeHtml((art.contributors || []).join('、'))}</span>
+                  <span>更新于 ${escapeHtml(art.updated)}</span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderQuickNavView() {
+      const links = [
+        { group: '校级门户与网络', name: '上海财经大学官方网站', url: 'https://www.sufe.edu.cn', desc: '学校综合新闻、院系部门与公告总入口' },
+        { group: '校级门户与网络', name: 'WebVPN 校外访问入口', url: 'https://webvpn.sufe.edu.cn', desc: '浏览器免客户端访问校内系统与图书馆文献' },
+        { group: '校级门户与网络', name: '网络与信息技术中心', url: 'https://nic.sufe.edu.cn/_t579/11637/list.htm', desc: '校园网、VPN、电子邮箱、统一认证与一卡通指南' },
+        { group: '图书馆与学术', name: '上海财经大学图书馆', url: 'https://lib.sufe.edu.cn/', desc: '英贤图书馆馆藏查询、学术数据库与学习空间' },
+        { group: '图书馆与学术', name: '图书馆校外访问指引', url: 'https://lib.sufe.edu.cn/8300/list.htm', desc: 'VPN、CARSI-Shibboleth 及 WRDS/Capital IQ 访问说明' },
+        { group: '图书馆与学术', name: '图书馆虚拟咨询台', url: 'https://sufe.libanswers.com', desc: '文献获取与数据库故障在线问答支持' },
+        { group: '参考生态', name: 'SJTU Wiki（架构参考）', url: 'https://sjtu.wiki/', desc: '上海交通大学校园百科平台，SUFE Wiki 内容分层参考对象' }
+      ];
+      const groups = ['all', ...new Set(links.map(l => l.group))];
+      const filtered = state.quickNavFilter === 'all' ? links : links.filter(l => l.group === state.quickNavFilter);
+
+      return `
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+          <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-sufe-900">快速导航</h1>
+            <p class="text-sm text-slate-600 mt-1.5">精选上海财经大学常用官方站点与服务入口，点击将在新标签页打开。</p>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-6">
+            ${groups.map(g => {
+              const active = state.quickNavFilter === g;
+              return `
+                <button type="button" data-qn-filter="${escapeHtml(g)}"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${active ? 'bg-sufe-800 text-white' : 'bg-white border border-sufe-200 text-sufe-800 hover:bg-sufe-50'}">
+                  ${g === 'all' ? '全部入口' : escapeHtml(g)}
+                </button>`;
+            }).join('')}
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered.map(item => `
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+                class="group bg-white rounded-2xl border border-slate-200 hover:border-sufe-400 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="text-[11px] font-semibold text-sufe-600 mb-1.5">${escapeHtml(item.group)}</div>
+                  <div class="font-bold text-slate-900 group-hover:text-sufe-700 flex items-center justify-between gap-2">
+                    <span>${escapeHtml(item.name)}</span>
+                    <span class="text-sufe-500 text-sm">↗</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(item.desc)}</p>
+                </div>
+                <div class="mt-4 pt-2.5 border-t border-slate-100 text-[11px] font-mono text-slate-400 truncate">
+                  ${escapeHtml(item.url)}
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderWikiView() {
+      const idx = Math.max(0, state.articles.findIndex(a => a.id === state.activeArticleId));
+      const article = state.articles[idx] || state.articles[0];
+      const prevArt = idx > 0 ? state.articles[idx - 1] : null;
+      const nextArt = idx < state.articles.length - 1 ? state.articles[idx + 1] : null;
+      const headings = extractHeadings(article.markdown);
+      const charCount = countChars(article.markdown);
+      const readMin = Math.max(1, Math.ceil(charCount / 350));
+
+      return `
+        <div class="${state.wideLayout ? 'max-w-screen-2xl' : 'max-w-7xl'} mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Sidebar -->
+          <aside class="hidden lg:block lg:col-span-3 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2 custom-scroll">
+            ${buildSidebarHTML(article.id)}
+          </aside>
+
+          <!-- Center Article -->
+          <article class="lg:col-span-7 bg-white rounded-2xl border border-sufe-100 shadow-xs p-5 sm:p-8 min-w-0">
+            <!-- Breadcrumb & Layout Toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-sufe-100 text-xs">
+              <div class="flex items-center gap-1.5 text-slate-500 flex-wrap">
+                <button type="button" data-nav="home" class="hover:text-sufe-700">首页</button>
+                <span>/</span>
+                <span class="px-2 py-0.5 rounded bg-sufe-50 text-sufe-800 font-semibold">${escapeHtml(article.category)}</span>
+                <span>/</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">${escapeHtml(article.subcategory)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="toggleWidthBtn" type="button"
+                  class="px-2.5 py-1 rounded-lg border border-sufe-200 text-sufe-800 hover:bg-sufe-50 font-medium transition">
+                  ${state.wideLayout ? '切换标准宽度' : '切换宽屏阅读'}
+                </button>
+                <button id="copyArticleMdBtn" type="button"
+                  class="px-2.5 py-1 rounded-lg bg-sufe-50 hover:bg-sufe-100 text-sufe-800 font-medium transition">
+                  复制 MD
+                </button>
+              </div>
+            </div>
+
+            <!-- Title & Required Metadata Fields -->
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-sufe-900 tracking-tight">${escapeHtml(article.title)}</h1>
+
+            <div class="mt-4 p-3.5 rounded-xl bg-sufe-50/60 border border-sufe-100 grid sm:grid-cols-2 gap-y-2 gap-x-4 text-xs">
+              <div><span class="text-slate-500">大分区：</span><span class="font-semibold text-sufe-900">${escapeHtml(article.category)}</span></div>
+              <div><span class="text-slate-500">小分区：</span><span class="font-semibold text-sufe-800">${escapeHtml(article.subcategory)}</span></div>
+              <div class="sm:col-span-2 flex flex-wrap items-center gap-1.5">
+                <span class="text-slate-500">贡献者：</span>
+                ${(article.contributors || ['匿名']).map(c => `<span class="px-2 py-0.5 rounded-full bg-white border border-sufe-200 text-sufe-800 font-medium">@${escapeHtml(c)}</span>`).join('')}
+              </div>
+              <div class="sm:col-span-2 flex flex-wrap items-center gap-3 text-slate-500 pt-1 border-t border-sufe-100/80">
+                <span>最后更新：${escapeHtml(article.updated)}</span>
+                <span>·</span>
+                <span>约 ${charCount} 字</span>
+                <span>·</span>
+                <span>预计阅读 ${readMin} 分钟</span>
+              </div>
+            </div>
+
+            <!-- Article Body -->
+            <div class="wiki-prose mt-6">
+              ${renderMarkdown(article.markdown)}
+            </div>
+
+            <!-- Official Reference Links -->
+            ${article.officialLinks && article.officialLinks.length ? `
+              <div class="mt-8 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-sufe-900 mb-2">官方参考来源</div>
+                <ul class="space-y-1.5 text-xs">
+                  ${article.officialLinks.map(l => `
+                    <li><a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="text-sufe-600 hover:underline">↗ ${escapeHtml(l.label)}</a></li>
+                  `).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            <!-- Prev / Next Pager -->
+            <div class="mt-8 pt-6 border-t border-sufe-100 grid sm:grid-cols-2 gap-3">
+              ${prevArt ? `
+                <button type="button" data-go-wiki="${escapeHtml(prevArt.id)}"
+                  class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-sufe-300 hover:bg-sufe-50/40 transition">
+                  <div class="text-[11px] text-slate-400">← 上一篇</div>
+                  <div class="text-sm font-semibold text-sufe-900 mt-0.5 truncate">${escapeHtml(prevArt.title)}</div>
+                </button>` : '<div></div>'}
+              ${nextArt ? `
+                <button type="button" data-go-wiki="${escapeHtml(nextArt.id)}"
+                  class="text-right p-3.5 rounded-xl border border-slate-200 hover:border-sufe-300 hover:bg-sufe-50/40 transition">
+                  <div class="text-[11px] text-slate-400">下一篇 →</div>
+                  <div class="text-sm font-semibold text-sufe-900 mt-0.5 truncate">${escapeHtml(nextArt.title)}</div>
+                </button>` : '<div></div>'}
+            </div>
+          </article>
+
+          <!-- Right TOC -->
+          <aside class="hidden lg:block lg:col-span-2 sticky top-20">
+            <div class="p-4 rounded-xl bg-white border border-sufe-100">
+              <div class="text-xs font-bold text-sufe-900 mb-2.5">本页目录</div>
+              ${headings.length ? `
+                <ul class="space-y-1.5 text-xs">
+                  ${headings.map(h => `
+                    <li>
+                      <a href="#${h.id}" class="block text-slate-600 hover:text-sufe-700 truncate transition">${escapeHtml(h.text)}</a>
+                    </li>
+                  `).join('')}
+                </ul>
+              ` : '<p class="text-xs text-slate-400">暂无二级标题</p>'}
+              <div class="mt-4 pt-3 border-t border-sufe-100">
+                <button type="button" data-nav="builder" class="text-xs font-semibold text-sufe-600 hover:text-sufe-800">
+                  ✎ 投稿新词条
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderContributingView() {
+      return `
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+          <div class="bg-white rounded-2xl border border-sufe-100 shadow-xs p-6 sm:p-9">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-sufe-100">
+              <div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sufe-50 text-sufe-800">CONTRIBUTING.md</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-sufe-900 mt-2">SUFE Wiki 投稿规范</h1>
+              </div>
+              <div class="flex gap-2">
+                <button id="copyTemplateBtn" type="button"
+                  class="px-3.5 py-2 rounded-xl bg-sufe-50 hover:bg-sufe-100 text-sufe-800 text-xs font-semibold transition">
+                  复制标准模板
+                </button>
+                <button type="button" data-nav="builder"
+                  class="px-3.5 py-2 rounded-xl bg-sufe-800 hover:bg-sufe-700 text-white text-xs font-semibold transition">
+                  前往在线投稿器
+                </button>
+              </div>
+            </div>
+
+            <div class="wiki-prose mt-6">
+              <h2>一、必填字段要求</h2>
+              <p>每篇词条为独立 Markdown（<code>.md</code>）文件，顶部通过 YAML Frontmatter 声明元数据，正文紧随其后：</p>
+              <div class="overflow-x-auto">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>字段名</th>
+                      <th>中文要求</th>
+                      <th>类型</th>
+                      <th>填写规范</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>category</code></td><td><strong>大分区</strong></td><td>string</td><td>限四大分区：本科生学习、研究生学习、生活服务、信息服务</td></tr>
+                    <tr><td><code>subcategory</code></td><td><strong>小分区</strong></td><td>string</td><td>大分区下的二级主题，如「校园网与 WebVPN」「图书馆与数据库」</td></tr>
+                    <tr><td><code>title</code></td><td><strong>标题</strong></td><td>string</td><td>简明概括词条主题，自动渲染为页面一级标题</td></tr>
+                    <tr><td><code>contributors</code></td><td><strong>贡献者</strong></td><td>string[]</td><td>GitHub ID、昵称或「匿名」，支持多人署名</td></tr>
+                    <tr><td><strong>正文</strong></td><td><strong>正文</strong></td><td>Markdown</td><td>从二级标题 <code>##</code> 开始，客观陈述事实并标注官方出处</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2>二、内容原则（参考 SJTU Wiki）</h2>
+              <ul>
+                <li><strong>遵守法律法规与校规</strong>：不发布涉密、侵犯个人隐私或违规内容。</li>
+                <li><strong>优先采信官方来源</strong>：制度、流程与联系方式须核对上财官网、图书馆或网信中心原文并附链接。</li>
+                <li><strong>客观中立、去主观化</strong>：以“陈述事实、列明流程”的方式分享经验，避免情绪化拉踩。</li>
+                <li><strong>标注时效性</strong>：填写 <code>updated</code> 更新日期，提醒读者以学校最新公告为准。</li>
+              </ul>
+
+              <h2>三、标准投稿 Markdown 模板</h2>
+              <pre><code>${escapeHtml(CONTRIBUTING_TEMPLATE)}</code></pre>
+
+              <h2>四、GitHub 协作流程</h2>
+              <ol>
+                <li><strong>Fork 仓库</strong>：派生 <code>sufe-wiki</code> 仓库到个人账号。</li>
+                <li><strong>新建分支与文件</strong>：在 <code>docs/&lt;大分区&gt;/&lt;小分区&gt;/</code> 目录下新增小写短横线命名的 <code>.md</code> 文件。</li>
+                <li><strong>提交 Pull Request</strong>：说明改动内容与参考来源，经维护者审核通过后合并上线。</li>
+                <li><strong>无 Git 基础投稿</strong>：可直接在仓库 Issues 中选择「词条投稿」模板，填写五大字段后提交。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBuilderView() {
+      const selectedCat = CATEGORIES.find(c => c.name === state.draft.category) || CATEGORIES[0];
+      const previewArticle = {
+        category: state.draft.category || '信息服务',
+        subcategory: state.draft.subcategory.trim() || '未分类小分区',
+        title: state.draft.title.trim() || '未命名词条预览',
+        contributors: state.draft.contributors.split(/[,，、]/).map(s => s.trim()).filter(Boolean),
+        tags: state.draft.tags.split(/[,，、]/).map(s => s.trim()).filter(Boolean),
+        updated: '2026-12-05',
+        markdown: state.draft.markdown
+      };
+      if (!previewArticle.contributors.length) previewArticle.contributors = ['匿名'];
+      const fullMd = buildMarkdownFile(previewArticle);
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <h1 class="text-2xl font-extrabold text-sufe-900">在线投稿生成器</h1>
+              <p class="text-sm text-slate-600 mt-1">按规范填写大分区、小分区、标题、贡献者与正文，实时预览并导出标准 <code>.md</code> 文件提交至 GitHub。</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="publishPreviewBtn" type="button"
+                class="px-4 py-2 rounded-xl bg-sufe-800 hover:bg-sufe-700 text-white text-xs font-semibold shadow-sm transition">
+                发布到站点预览
+              </button>
+              <button id="copyBuilderMdBtn" type="button"
+                class="px-4 py-2 rounded-xl bg-white border border-sufe-200 hover:bg-sufe-50 text-sufe-800 text-xs font-semibold transition">
+                复制标准 MD
+              </button>
+              <button id="downloadBuilderMdBtn" type="button"
+                class="px-4 py-2 rounded-xl bg-sufe-100 hover:bg-sufe-200 text-sufe-900 text-xs font-semibold transition">
+                下载 .md 文件
+              </button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-6 items-start">
+            <!-- Left Form -->
+            <div class="bg-white rounded-2xl border border-sufe-100 shadow-xs p-5 sm:p-6 space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-sufe-900 mb-1.5" for="fieldCategory">大分区 *</label>
+                  <select id="fieldCategory" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:border-sufe-500 focus:outline-none">
+                    ${CATEGORIES.map(c => `<option value="${escapeHtml(c.name)}" ${state.draft.category === c.name ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-sufe-900 mb-1.5" for="fieldSubcategory">小分区 *</label>
+                  <input id="fieldSubcategory" list="subcatOptions" type="text" value="${escapeHtml(state.draft.subcategory)}" placeholder="如：校园网与 WebVPN"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:border-sufe-500 focus:outline-none" />
+                  <datalist id="subcatOptions">
+                    ${selectedCat.subcategories.map(s => `<option value="${escapeHtml(s)}"></option>`).join('')}
+                  </datalist>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-sufe-900 mb-1.5" for="fieldTitle">标题 *</label>
+                <input id="fieldTitle" type="text" value="${escapeHtml(state.draft.title)}" placeholder="例如：武川路校区英贤图书馆研讨室预约指南"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:border-sufe-500 focus:outline-none" />
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-sufe-900 mb-1.5" for="fieldContributors">贡献者 *（逗号分隔）</label>
+                  <input id="fieldContributors" type="text" value="${escapeHtml(state.draft.contributors)}" placeholder="如：zhangsan, 匿名"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:border-sufe-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-sufe-900 mb-1.5" for="fieldTags">标签（可选，逗号分隔）</label>
+                  <input id="fieldTags" type="text" value="${escapeHtml(state.draft.tags)}" placeholder="如：图书馆, 预约"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:border-sufe-500 focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold text-sufe-900" for="fieldMarkdown">正文（Markdown）*</label>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-md-snippet="\n## 新节标题\n" class="px-2 py-0.5 text-[11px] rounded bg-sufe-50 text-sufe-800 hover:bg-sufe-100">H2</button>
+                    <button type="button" data-md-snippet="**加粗文本**" class="px-2 py-0.5 text-[11px] rounded bg-sufe-50 text-sufe-800 hover:bg-sufe-100">粗体</button>
+                    <button type="button" data-md-snippet="\n- 列表项\n" class="px-2 py-0.5 text-[11px] rounded bg-sufe-50 text-sufe-800 hover:bg-sufe-100">列表</button>
+                    <button type="button" data-md-snippet="\n> 官方说明引用\n" class="px-2 py-0.5 text-[11px] rounded bg-sufe-50 text-sufe-800 hover:bg-sufe-100">引用</button>
+                  </div>
+                </div>
+                <textarea id="fieldMarkdown" rows="12"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm font-mono leading-relaxed focus:bg-white focus:border-sufe-500 focus:outline-none">${escapeHtml(state.draft.markdown)}</textarea>
+              </div>
+            </div>
+
+            <!-- Right Live Preview -->
+            <div class="bg-white rounded-2xl border border-sufe-100 shadow-xs p-5 sm:p-6">
+              <div class="flex items-center justify-between border-b border-sufe-100 pb-3 mb-4">
+                <span class="text-xs font-bold text-sufe-900">实时预览</span>
+                <div class="inline-flex rounded-lg bg-sufe-50 p-0.5 text-xs">
+                  <button type="button" data-preview-mode="rendered"
+                    class="px-2.5 py-1 rounded-md font-medium transition ${state.builderPreviewMode === 'rendered' ? 'bg-white text-sufe-900 shadow-xs' : 'text-slate-500'}">
+                    页面效果
+                  </button>
+                  <button type="button" data-preview-mode="markdown"
+                    class="px-2.5 py-1 rounded-md font-medium transition ${state.builderPreviewMode === 'markdown' ? 'bg-white text-sufe-900 shadow-xs' : 'text-slate-500'}">
+                    MD 源码
+                  </button>
+                </div>
+              </div>
+
+              <div id="builderPreviewContainer">
+                ${state.builderPreviewMode === 'rendered' ? `
+                  <div class="flex items-center gap-1.5 text-xs text-slate-500 mb-2">
+                    <span class="px-2 py-0.5 rounded bg-sufe-50 text-sufe-800 font-semibold">${escapeHtml(previewArticle.category)}</span>
+                    <span>/</span>
+                    <span>${escapeHtml(previewArticle.subcategory)}</span>
+                  </div>
+                  <h2 class="text-2xl font-extrabold text-sufe-900">${escapeHtml(previewArticle.title)}</h2>
+                  <div class="mt-2 text-xs text-slate-500">贡献者：${escapeHtml(previewArticle.contributors.join('、'))} · 更新于 ${previewArticle.updated}</div>
+                  <div class="wiki-prose mt-4">${renderMarkdown(previewArticle.markdown)}</div>
+                ` : `
+                  <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed">${escapeHtml(fullMd)}</pre>
+                `}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function updateNavHighlight() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        if (target === state.view) {
+          btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-semibold bg-sufe-50 text-sufe-800 transition';
+        } else {
+          btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-sufe-50/70 hover:text-sufe-800 transition';
+        }
+      });
+    }
+
+    function renderApp() {
+      const main = document.getElementById('appMain');
+      if (!main) return;
+      if (state.view === 'home') main.innerHTML = renderHomeView();
+      else if (state.view === 'quicknav') main.innerHTML = renderQuickNavView();
+      else if (state.view === 'wiki') main.innerHTML = renderWikiView();
+      else if (state.view === 'contributing') main.innerHTML = renderContributingView();
+      else if (state.view === 'builder') main.innerHTML = renderBuilderView();
+
+      const mobileTree = document.getElementById('mobileSidebarTree');
+      if (mobileTree) mobileTree.innerHTML = buildSidebarHTML(state.activeArticleId);
+
+      updateNavHighlight();
+      bindDynamicEvents();
+    }
+
+    function refreshBuilderPreviewOnly() {
+      const container = document.getElementById('builderPreviewContainer');
+      if (!container) return;
+      const previewArticle = {
+        category: state.draft.category || '信息服务',
+        subcategory: state.draft.subcategory.trim() || '未分类小分区',
+        title: state.draft.title.trim() || '未命名词条预览',
+        contributors: state.draft.contributors.split(/[,，、]/).map(s => s.trim()).filter(Boolean),
+        tags: state.draft.tags.split(/[,，、]/).map(s => s.trim()).filter(Boolean),
+        updated: '2026-12-05',
+        markdown: state.draft.markdown
+      };
+      if (!previewArticle.contributors.length) previewArticle.contributors = ['匿名'];
+      const fullMd = buildMarkdownFile(previewArticle);
+
+      if (state.builderPreviewMode === 'rendered') {
+        container.innerHTML = `
+          <div class="flex items-center gap-1.5 text-xs text-slate-500 mb-2">
+            <span class="px-2 py-0.5 rounded bg-sufe-50 text-sufe-800 font-semibold">${escapeHtml(previewArticle.category)}</span>
+            <span>/</span>
+            <span>${escapeHtml(previewArticle.subcategory)}</span>
+          </div>
+          <h2 class="text-2xl font-extrabold text-sufe-900">${escapeHtml(previewArticle.title)}</h2>
+          <div class="mt-2 text-xs text-slate-500">贡献者：${escapeHtml(previewArticle.contributors.join('、'))} · 更新于 ${previewArticle.updated}</div>
+          <div class="wiki-prose mt-4">${renderMarkdown(previewArticle.markdown)}</div>
+        `;
+      } else {
+        container.innerHTML = `<pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed">${escapeHtml(fullMd)}</pre>`;
+      }
+    }
+
+    function bindDynamicEvents() {
+      // Go to wiki article buttons
+      document.querySelectorAll('[data-go-wiki], .sidebar-article-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-go-wiki') || btn.getAttribute('data-article-id');
+          if (id) {
+            state.activeArticleId = id;
+            state.view = 'wiki';
+            closeMobileDrawer();
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Internal nav triggers inside main
+      document.querySelectorAll('#appMain [data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.view = btn.getAttribute('data-nav');
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Quick nav filters
+      document.querySelectorAll('[data-qn-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.quickNavFilter = btn.getAttribute('data-qn-filter');
+          renderApp();
+        });
+      });
+
+      // Wiki layout width toggle & Copy MD
+      const toggleWidthBtn = document.getElementById('toggleWidthBtn');
+      if (toggleWidthBtn) {
+        toggleWidthBtn.addEventListener('click', () => {
+          state.wideLayout = !state.wideLayout;
+          renderApp();
+        });
+      }
+      const copyArticleMdBtn = document.getElementById('copyArticleMdBtn');
+      if (copyArticleMdBtn) {
+        copyArticleMdBtn.addEventListener('click', () => {
+          const art = state.articles.find(a => a.id === state.activeArticleId);
+          if (art) copyText(buildMarkdownFile(art), '已复制当前词条 Markdown 源码');
+        });
+      }
+
+      // Contributing template copy
+      const copyTemplateBtn = document.getElementById('copyTemplateBtn');
+      if (copyTemplateBtn) {
+        copyTemplateBtn.addEventListener('click', () => {
+          copyText(CONTRIBUTING_TEMPLATE, '已复制标准投稿 Markdown 模板');
+        });
+      }
+
+      // Builder inputs
+      const fCat = document.getElementById('fieldCategory');
+      const fSub = document.getElementById('fieldSubcategory');
+      const fTitle = document.getElementById('fieldTitle');
+      const fContrib = document.getElementById('fieldContributors');
+      const fTags = document.getElementById('fieldTags');
+      const fMd = document.getElementById('fieldMarkdown');
+
+      if (fCat) {
+        fCat.addEventListener('change', () => {
+          state.draft.category = fCat.value;
+          const catObj = CATEGORIES.find(c => c.name === fCat.value);
+          if (catObj && catObj.subcategories.length) {
+            state.draft.subcategory = catObj.subcategories[0];
+          }
+          renderApp();
+        });
+      }
+      if (fSub) fSub.addEventListener('input', () => { state.draft.subcategory = fSub.value; refreshBuilderPreviewOnly(); });
+      if (fTitle) fTitle.addEventListener('input', () => { state.draft.title = fTitle.value; refreshBuilderPreviewOnly(); });
+      if (fContrib) fContrib.addEventListener('input', () => { state.draft.contributors = fContrib.value; refreshBuilderPreviewOnly(); });
+      if (fTags) fTags.addEventListener('input', () => { state.draft.tags = fTags.value; refreshBuilderPreviewOnly(); });
+      if (fMd) fMd.addEventListener('input', () => { state.draft.markdown = fMd.value; refreshBuilderPreviewOnly(); });
+
+      document.querySelectorAll('[data-md-snippet]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const snippet = btn.getAttribute('data-md-snippet');
+          if (!fMd) return;
+          const start = fMd.selectionStart || fMd.value.length;
+          const end = fMd.selectionEnd || fMd.value.length;
+          fMd.value = fMd.value.slice(0, start) + snippet + fMd.value.slice(end);
+          state.draft.markdown = fMd.value;
+          fMd.focus();
+          refreshBuilderPreviewOnly();
+        });
+      });
+
+      document.querySelectorAll('[data-preview-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.builderPreviewMode = btn.getAttribute('data-preview-mode');
+          renderApp();
+        });
+      });
+
+      const getBuiltArticle = () => {
+        const title = state.draft.title.trim();
+        const sub = state.draft.subcategory.trim();
+        if (!title || !sub) {
+          showToast('请先填写「小分区」和「标题」');
+          return null;
+        }
+        const contribs = state.draft.contributors.split(/[,，、]/).map(s => s.trim()).filter(Boolean);
+        return {
+          id: 'custom-' + Date.now(),
+          category: state.draft.category,
+          subcategory: sub,
+          title: title,
+          contributors: contribs.length ? contribs : ['匿名'],
+          tags: state.draft.tags.split(/[,，、]/).map(s => s.trim()).filter(Boolean),
+          updated: '2026-12-05',
+          summary: state.draft.markdown.replace(/[#>*`\-\n]+/g, ' ').trim().slice(0, 70),
+          officialLinks: [],
+          markdown: state.draft.markdown,
+          isCustom: true
+        };
+      };
+
+      const publishBtn = document.getElementById('publishPreviewBtn');
+      if (publishBtn) {
+        publishBtn.addEventListener('click', () => {
+          const art = getBuiltArticle();
+          if (!art) return;
+          state.articles.push(art);
+          saveCustomArticles();
+          state.activeArticleId = art.id;
+          state.view = 'wiki';
+          renderApp();
+          showToast('词条已发布至当前站点侧边栏预览');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      const copyBuilderBtn = document.getElementById('copyBuilderMdBtn');
+      if (copyBuilderBtn) {
+        copyBuilderBtn.addEventListener('click', () => {
+          const art = getBuiltArticle();
+          if (!art) return;
+          copyText(buildMarkdownFile(art), '已复制完整 Frontmatter + Markdown 投稿源码');
+        });
+      }
+
+      const downloadBuilderBtn = document.getElementById('downloadBuilderMdBtn');
+      if (downloadBuilderBtn) {
+        downloadBuilderBtn.addEventListener('click', () => {
+          const art = getBuiltArticle();
+          if (!art) return;
+          const md = buildMarkdownFile(art);
+          const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${art.title.replace(/[^\w\u4e00-\u9fa5-]+/g, '-')}.md`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('已开始下载标准 .md 投稿文件');
+        });
+      }
+    }
+
+    // Search Modal Logic
+    const searchModal = document.getElementById('searchModal');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    function openSearch() {
+      searchModal.classList.remove('hidden');
+      searchModal.classList.add('flex');
+      searchInput.value = '';
+      renderSearchResults('');
+      setTimeout(() => searchInput.focus(), 40);
+    }
+
+    function closeSearch() {
+      searchModal.classList.add('hidden');
+      searchModal.classList.remove('flex');
+    }
+
+    function renderSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const matched = state.articles.filter(a => {
+        if (!q) return true;
+        return [a.category, a.subcategory, a.title, (a.contributors || []).join(' '), (a.tags || []).join(' '), a.markdown]
+          .join(' ').toLowerCase().includes(q);
+      });
+
+      if (!matched.length) {
+        searchResults.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">未找到与「${escapeHtml(query)}」匹配的词条</div>`;
+        return;
+      }
+
+      searchResults.innerHTML = matched.map(a => `
+        <button type="button" data-search-pick="${escapeHtml(a.id)}"
+          class="w-full text-left p-3 rounded-xl hover:bg-sufe-50 transition flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-xs text-sufe-600 font-semibold">${escapeHtml(a.category)} / ${escapeHtml(a.subcategory)}</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">${escapeHtml(a.title)}</div>
+            <div class="text-xs text-slate-500 mt-0.5 truncate">贡献者：${escapeHtml((a.contributors || []).join('、'))}</div>
+          </div>
+          <span class="text-xs text-sufe-600 shrink-0 mt-1">进入 →</span>
+        </button>
+      `).join('');
+
+      searchResults.querySelectorAll('[data-search-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeArticleId = btn.getAttribute('data-search-pick');
+          state.view = 'wiki';
+          closeSearch();
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // Mobile drawer helpers
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    function openMobileDrawer() { mobileDrawer.classList.remove('hidden'); }
+    function closeMobileDrawer() { mobileDrawer.classList.add('hidden'); }
+
+    // Global static event bindings
+    document.getElementById('brandHomeBtn').addEventListener('click', () => { state.view = 'home'; renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.getElementById('footerContribBtn').addEventListener('click', () => { state.view = 'contributing'; renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.getElementById('openSearchBtn').addEventListener('click', openSearch);
+    document.getElementById('closeSearchBtn').addEventListener('click', closeSearch);
+    document.getElementById('searchBackdrop').addEventListener('click', closeSearch);
+    searchInput.addEventListener('input', () => renderSearchResults(searchInput.value));
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileDrawer);
+    document.getElementById('closeMobileDrawerBtn').addEventListener('click', closeMobileDrawer);
+    document.getElementById('mobileDrawerBackdrop').addEventListener('click', closeMobileDrawer);
+
+    document.querySelectorAll('header [data-nav], #mobileDrawer [data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view = btn.getAttribute('data-nav');
+        closeMobileDrawer();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearch();
+      } else if (e.key === 'Escape') {
+        closeSearch();
+        closeMobileDrawer();
+      }
+    });
+
+    // Initial Render
+    renderApp();
+  </script>
+</body>
+</html>
