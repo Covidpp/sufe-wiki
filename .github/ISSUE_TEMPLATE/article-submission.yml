@@ -1,8 +1,23 @@
-name: 词条投稿 / 内容修正
-description: 向 SUFE Wiki 提交新词条或修正现有校园信息
+name: 词条投稿
+description: 提交新词条（上传即上线）或修正现有词条
 title: "[投稿] "
 labels: ["contribution"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **新词条**：提交后机器人自动生成文件并发布，约 1–3 分钟上线，本 Issue 会自动关闭并附上链接。
+
+        **修正现有词条**：只能修改正文，不能改标题。作者本人提交的修正自动生效；修正他人词条会进入维护者审核。
+  - type: dropdown
+    id: type
+    attributes:
+      label: 投稿类型（type）
+      options:
+        - 新词条
+        - 修正现有词条
+    validations:
+      required: true
   - type: dropdown
     id: category
     attributes:
@@ -21,28 +36,43 @@ body:
     id: subcategory
     attributes:
       label: 小分区（subcategory）
+      description: 新词条必填；修正时填写目标词条所属的小分区即可
       placeholder: 例如：校园网与 WebVPN、图书馆与数据库
-    validations:
-      required: true
   - type: input
     id: title
     attributes:
       label: 标题（title）
-      placeholder: 简明概括词条主题
-    validations:
-      required: true
+      description: 新词条必填；修正时填写目标词条现有的标题
+      placeholder: 简明概括词条主题，2–80 个字符
+  - type: input
+    id: target
+    attributes:
+      label: 要修正的词条（target）
+      description: 仅「修正现有词条」需要填写。粘贴词条链接，或 docs/ 下的文件名
+      placeholder: https://covidpp.github.io/sufe-wiki/#/docs/词条id
   - type: input
     id: contributors
     attributes:
       label: 贡献者（contributors）
-      placeholder: 填写你自己的 GitHub ID（或昵称、「匿名」），多人请用逗号分隔
-    validations:
-      required: true
+      description: 填你自己的 GitHub ID、昵称或「匿名」，多人用逗号分隔。留空则使用你的 GitHub 账号
+      placeholder: your-github-id
+  - type: input
+    id: summary
+    attributes:
+      label: 摘要（summary）
+      description: 可选。1–2 句话说明这个词条解决什么问题
+      placeholder: 这个词条面向谁、解决什么问题
+  - type: input
+    id: tags
+    attributes:
+      label: 标签（tags）
+      description: 可选。2–5 个关键词，用逗号分隔
+      placeholder: 图书馆, 预约
   - type: textarea
     id: body
     attributes:
       label: 正文（Markdown）
-      description: 建议从二级标题 ## 开始撰写，并附上官方来源链接
+      description: 只写正文，不要重复 Frontmatter。建议从二级标题 ## 开始，并附上官方来源链接
       placeholder: |
         ## 概述
 

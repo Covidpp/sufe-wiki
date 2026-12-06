@@ -14,6 +14,7 @@
 | 站内搜索 | `Ctrl / ⌘ + K` 或点击导航栏搜索框，支持标题、分区、标签、正文检索 |
 | 深色模式 | 跟随系统偏好，可在导航栏右侧切换；也支持 `?theme=dark` 直接进入 |
 | 在线投稿 | 填表实时预览（草稿自动保存在本地），一键导出符合规范的 `.md` 文件 |
+| 上传即上线 | 通过 Issue 表单提交新词条，机器人自动生成文件并发布，无需等待审核 |
 | 合并即上线 | 推送到 `main` 后 GitHub Actions 自动构建校验并发布，无需手动操作 |
 | 零依赖 | 运行时没有第三方库与 CDN，页面加载一个 `index.html` 和一份 `data.js` |
 
@@ -36,9 +37,12 @@ sufe-wiki/
 │   └── life/campus-facilities/campus-overview.md
 ├── scripts/
 │   ├── build.mjs                     # 解析 docs/ 与 nav.json，生成 data.js（含字段校验）
-│   └── check.mjs                     # 发布前自检：数据完整性、脚本语法、必要文件
+│   ├── check.mjs                     # 发布前自检：数据完整性、脚本语法、必要文件
+│   ├── frontmatter.mjs               # Frontmatter 解析（构建与投稿机器人共用）
+│   └── issue-to-doc.mjs              # 投稿机器人：把 Issue 投稿转换成词条文件
 ├── .github/
 │   ├── workflows/deploy.yml          # 构建并发布到 GitHub Pages
+│   ├── workflows/publish-issue.yml   # 监听投稿 Issue，自动上线
 │   └── ISSUE_TEMPLATE/article-submission.yml
 ├── CONTRIBUTING.md                   # 投稿规范（字段要求与流程）
 └── README.md
@@ -46,7 +50,29 @@ sufe-wiki/
 
 `data.js` 是构建产物，不提交到仓库，由 CI 或本地脚本生成。
 
-## 修改词条（推荐流程）
+## 投稿即上线（面向所有同学）
+
+不需要 Git，也不需要等待审核：
+
+1. 打开 [投稿表单](https://github.com/Covidpp/sufe-wiki/issues/new?template=article-submission.yml)，投稿类型选「新词条」。
+2. 填写大分区、小分区、标题和正文。
+3. 提交后机器人（`publish-issue.yml`）自动生成 `docs/` 文件、登记 `nav.json`、校验、提交并发布，**约 1–3 分钟上线**，Issue 自动关闭并附上链接。
+
+规则如下，由 `scripts/issue-to-doc.mjs` 实现：
+
+| 投稿 | 处理方式 |
+| :--- | :--- |
+| 新词条 | 自动上线，文件名取自标题，重名时追加 Issue 编号 |
+| 修正本人词条（同一 GitHub 账号，或署名中包含该账号） | 自动生效，只能改正文，不能改标题 |
+| 修正他人词条 | 不改动任何文件，Issue 打上 `needs-review`，等待维护者审核 |
+| 维护者修正任意词条 | 自动生效 |
+| 内容不合规（分区无效、正文为空、超过 30000 字符等） | 不上线，Issue 打上 `invalid` 并说明原因 |
+
+也就是说：**所有人都能上传新词条，但只有作者本人和维护者能修改它**。
+
+> 任何人只要有 GitHub 账号就能投稿并即时上线，目前没有人工审核。如发现不当内容，维护者可直接删除对应 `docs/` 文件并从 `nav.json` 的 `order` 中移除，推送后下线。
+
+## 修改词条（维护者 / 熟悉 Git 的同学）
 
 **只改 `docs/` 下的 Markdown，推送即可上线**：
 
@@ -62,7 +88,7 @@ sufe-wiki/
 
 **新增一个大分区或占位条目**：只改 `nav.json`。`todos` 里的每一项都会生成一个「征集中」页面，展示 `hints` 并提供预填好的投稿入口。
 
-不想动代码也可以：用站内「在线投稿」导出 `.md`，或提交 [Issue 表单](https://github.com/Covidpp/sufe-wiki/issues/new?template=article-submission.yml)，由维护者整理合并。
+不想动代码也可以：用站内「在线投稿」导出 `.md`，或提交 [Issue 表单](https://github.com/Covidpp/sufe-wiki/issues/new?template=article-submission.yml)，新词条上传即上线。
 
 ## 本地预览
 

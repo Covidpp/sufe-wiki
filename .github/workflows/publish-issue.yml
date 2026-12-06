@@ -1,0 +1,83 @@
+name: Publish submission
+
+# 投稿 Issue 自动上线：
+#   新词条        → 生成 docs/ 文件、登记 nav.json、提交并触发发布，关闭 Issue 并附链接
+#   修正本人词条   → 替换正文后同样自动发布
+#   修正他人词条   → 不改动文件，打上 needs-review 标签交给维护者
+#   内容不合规     → 打上 invalid 标签并在 Issue 中说明原因
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: publish-submission
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # 只处理通过「词条投稿」表单创建的 Issue
+    if: contains(github.event.issue.labels.*.name, 'contribution')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.issue.number }}
+      ACTOR: ${{ github.event.issue.user.login }}
+      SITE: https://covidpp.github.io/sufe-wiki/
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 解析投稿并生成词条文件
+        id: pub
+        run: |
+          gh api "repos/${{ github.repository }}/issues/$NUMBER" > issue.json
+          node scripts/issue-to-doc.mjs issue.json "$ACTOR"
+          node -e "const r=JSON.parse(require('fs').readFileSync('publish-result.json','utf8'));console.log('mode='+r.mode);console.log('id='+r.id)" >> "$GITHUB_OUTPUT"
+
+      - name: 内容不合规，退回投稿
+        if: failure()
+        run: |
+          gh label create invalid --color d73a49 --description "投稿内容未通过校验" --force
+          gh issue edit "$NUMBER" --add-label invalid
+          {
+            echo "投稿没有通过自动校验，**未上线**。请按下面的提示修改后重新提交："
+            echo
+            echo '```'
+            cat publish-error.txt
+            echo '```'
+          } > comment.md
+          gh issue comment "$NUMBER" --body-file comment.md
+
+      - name: 修正他人词条，等待维护者审核
+        if: success() && steps.pub.outputs.mode == 'review'
+        run: |
+          gh label create needs-review --color fbca04 --description "修正他人词条，待维护者审核" --force
+          gh issue edit "$NUMBER" --add-label needs-review
+          gh issue comment "$NUMBER" --body "已收到对「${{ steps.pub.outputs.id }}」的修正。这不是你提交的词条，按规则需要维护者审核后才会生效，请耐心等待。"
+
+      - name: 提交并触发发布
+        if: success() && (steps.pub.outputs.mode == 'create' || steps.pub.outputs.mode == 'update')
+        run: |
+          git config user.name "sufe-wiki-bot"
+          git config user.email "41898282+users.noreply.github.com"
+          git add docs nav.json
+          git commit -m "docs: 来自 #$NUMBER 的投稿（${{ steps.pub.outputs.mode }}）"
+          git push
+
+      - name: 关闭 Issue 并附上线链接
+        if: success() && (steps.pub.outputs.mode == 'create' || steps.pub.outputs.mode == 'update')
+        run: |
+          gh label create published --color 2ea44f --description "已自动上线" --force
+          gh issue edit "$NUMBER" --add-label published
+          gh issue close "$NUMBER" --comment "✅ 已上线：${SITE}#/docs/${{ steps.pub.outputs.id }}
+
+          站点正在部署，约 1–3 分钟后可以访问。之后如需修改，请用同一个 GitHub 账号再次提交「修正现有词条」；修正会自动生效。"
+          gh workflow run deploy.yml --ref main

@@ -3,55 +3,14 @@
 // docs/ 是唯一内容源；本脚本不做任何内容改写，只做解析、校验与打包。
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { parseFrontmatter, list } from './frontmatter.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const DOCS = join(ROOT, 'docs');
 const errors = [];
 const fail = msg => errors.push(msg);
 
-/* ── 极简 YAML Frontmatter 解析（支持本项目用到的子集） ── */
-function parseScalar(v) {
-  v = v.trim();
-  if (v === '' || v === '~' || v === 'null') return '';
-  if (/^".*"$/.test(v) || /^'.*'$/.test(v)) return v.slice(1, -1);
-  if (/^\[.*\]$/.test(v)) return v.slice(1, -1).split(',').map(s => parseScalar(s)).filter(Boolean);
-  if (/^-?\d+(\.\d+)?$/.test(v) && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return Number(v);
-  return v;
-}
-
-function parseFrontmatter(src) {
-  if (!src.startsWith('---\n')) return { meta: {}, body: src.replace(/\r\n/g, '\n') };
-  const end = src.indexOf('\n---', 4);
-  if (end < 0) return { meta: {}, body: src, broken: true };
-  const lines = src.slice(4, end).split(/\r?\n/);
-  const meta = {};
-  let listKey = null, listItem = null;
-  for (const raw of lines) {
-    if (!raw.trim() || raw.trim().startsWith('#')) continue;
-    if (raw.startsWith('  - ') || raw.startsWith('- ')) {
-      if (!listKey) { fail('Frontmatter 中出现没有所属字段的列表项：' + raw.trim()); continue; }
-      const v = raw.replace(/^\s*-\s+/, '');
-      const m = v.match(/^(\w[\w-]*):\s*(.*)$/);
-      if (m) { listItem = { [m[1]]: parseScalar(m[2]) }; meta[listKey].push(listItem); }
-      else { listItem = null; meta[listKey].push(parseScalar(v)); }
-      continue;
-    }
-    if (/^\s{2,}\w[\w-]*:\s*/.test(raw)) {
-      const m = raw.match(/^\s+(\w[\w-]*):\s*(.*)$/);
-      if (listItem) listItem[m[1]] = parseScalar(m[2]);
-      continue;
-    }
-    const m = raw.match(/^(\w[\w-]*):\s*(.*)$/);
-    if (!m) { fail('Frontmatter 中有无法解析的行：' + raw.trim()); continue; }
-    const [, k, v] = m;
-    if (v.trim() === '') { listKey = k; listItem = null; meta[k] = []; }
-    else { listKey = null; meta[k] = parseScalar(v); }
-  }
-  return { meta, body: src.slice(src.indexOf('\n', end + 1) + 1).replace(/\r\n/g, '\n') };
-}
-
 const str = v => (Array.isArray(v) ? v.map(String).join('、') : v == null ? '' : String(v));
-const list = v => (v == null || v === '' ? [] : Array.isArray(v) ? v : [v]);
 
 /* ── 读取全部词条 ── */
 function walk(dir) {

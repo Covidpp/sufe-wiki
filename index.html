@@ -539,7 +539,8 @@ function renderMd(md, base) {
 function parseRoute() {
   const h = (location.hash || '#/').replace(/^#/, '');
   const path = h.split('?')[0];
-  const parts = path.split('/').filter(Boolean);
+  const dec = x => { try { return decodeURIComponent(x); } catch (e) { return x; } };
+  const parts = path.split('/').filter(Boolean).map(dec);
   if (!parts.length) return { name: 'home' };
   if (parts[0] === 'docs' && parts[1]) return { name: 'doc', id: parts[1] };
   if (parts[0] === 'todo' && parts[1] && parts[2] !== undefined) return { name: 'todo', sec: parts[1], idx: +parts[2] };
@@ -680,7 +681,7 @@ function viewTodo(secId, idx) {
     </div>
     <div class="stub-act">
       <a class="btn btn-p" href="#/submit?sec=${sec.id}&item=${idx}">按此结构撰写</a>
-      <a class="btn btn-s" href="https://github.com/Covidpp/sufe-wiki/issues/new?template=article-submission.yml" target="_blank" rel="noopener">在 GitHub 提交</a>
+      <a class="btn btn-s" href="https://github.com/Covidpp/sufe-wiki/issues/new?template=article-submission.yml" target="_blank" rel="noopener">立即投稿上线</a>
     </div>
     ${docFooterNav(it.doc || '')}
   </article>`;
@@ -758,23 +759,31 @@ tags:
 3. **注意事项**：时效性提醒、常见错误与限制条件。
 4. **参考来源**：优先引用学校官方页面，标注链接与查阅日期。
 
+## 上线规则
+
+- **新词条上传即上线**：不需要等待审核，机器人自动生成文件并发布。
+- **只能上传，不能改别人的**：你可以随时新增词条，也可以修正自己投稿的词条；修正他人词条会进入维护者审核，不会自动生效。
+- **修改权保留**：词条的作者本人和仓库维护者始终拥有修改权。
+
 ## 提交流程
 
-### 方式一：Issue 表单（推荐给非技术同学）
+### 方式一：Issue 表单（推荐，新词条上传即上线）
 
-1. 打开 [投稿 Issue 模板](https://github.com/Covidpp/sufe-wiki/issues/new?template=article-submission.yml)。
-2. 按表单填写大分区、小分区、标题、贡献者与正文。
-3. 提交后由维护者整理为 Markdown 文件并合并。
+1. 打开 [投稿表单](https://github.com/Covidpp/sufe-wiki/issues/new?template=article-submission.yml)，投稿类型选「新词条」。
+2. 填写大分区、小分区、标题与正文。贡献者留空时使用你的 GitHub 账号。
+3. 提交后机器人自动生成 Markdown 文件并发布，**约 1–3 分钟上线**，Issue 会自动关闭并附上词条链接。
+
+修正词条时，投稿类型选「修正现有词条」并粘贴词条链接。用提交时的同一个 GitHub 账号提交，修正会自动生效；否则会进入维护者审核。
 
 ### 方式二：Pull Request（熟悉 Git 的同学）
 
 1. Fork 仓库并在 \`docs/<大分区>/<小分区>/\` 下新建小写短横线命名的 \`.md\` 文件。
 2. 按字段规范补全 Frontmatter，提交 PR。PR 会自动运行构建校验；如果提示 \`nav.json\` 缺少排序，把词条文件名加进对应分区的 \`order\` 列表即可。
-3. PR 描述中说明信息来源与更新原因。**合并进 \`main\` 后由 GitHub Actions 自动构建，约 1–3 分钟上线**，不需要其它操作。
+3. PR 描述中说明信息来源与更新原因。PR 需要维护者合并，**合并进 \`main\` 后约 1–3 分钟上线**。
 
 ### 方式三：站内在线投稿
 
-使用导航栏的「**在线投稿**」，按表单填写后导出 \`.md\` 文件，再上传到仓库或粘贴进 Issue。
+使用导航栏的「**在线投稿**」，按表单填写并实时预览，把正文复制到方式一的表单里即可上线。
 
 ## 审核标准
 
@@ -872,7 +881,7 @@ function viewSubmit() {
           <button class="btn btn-p" id="btnDownload">下载 .md 文件</button>
           <button class="btn btn-s" id="btnCopy">复制 Markdown</button>
           <button class="btn btn-s" id="btnClear">清空表单</button>
-          <a class="btn btn-s" href="https://github.com/Covidpp/sufe-wiki/issues/new?template=article-submission.yml" target="_blank" rel="noopener">去 GitHub 提交</a>
+          <a class="btn btn-s" href="https://github.com/Covidpp/sufe-wiki/issues/new?template=article-submission.yml" target="_blank" rel="noopener">去 GitHub 提交（新词条即上线）</a>
         </div>
       </div>
     </div>
