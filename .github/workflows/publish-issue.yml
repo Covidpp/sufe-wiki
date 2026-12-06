@@ -20,8 +20,8 @@ concurrency:
 
 jobs:
   publish:
-    # 只处理通过「词条投稿」表单创建的 Issue
-    if: contains(github.event.issue.labels.*.name, 'contribution')
+    # 只处理通过「词条投稿」表单创建的 Issue（表单里必有「投稿类型」字段）
+    if: contains(github.event.issue.body, '投稿类型')
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
