@@ -39,7 +39,7 @@ body:
       description: 新词条必填；修正时填写目标词条所属的小分区即可
       placeholder: 例如：校园网与 WebVPN、图书馆与数据库
   - type: input
-    id: title
+    id: entry_title
     attributes:
       label: 标题（title）
       description: 新词条必填；修正时可修改标题，留空则保持原标题
