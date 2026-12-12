@@ -3,8 +3,8 @@
 //
 // 规则：
 //   新词条        → 直接生成文件并登记排序（上传即上线），输出 mode=create
-//   修正本人词条   → 直接替换正文，输出 mode=update
-//   修正他人词条   → 不改动任何文件，输出 mode=review，交给维护者审核
+//   修正现有词条   → 所有用户均可编辑，校验通过后直接更新并自动上线，输出 mode=update
+//                    若检测到大幅删改（净删 >35% 且 >200 字），标记 risk=high 供管理员优先审核
 //   内容不合规     → 退出码 2，错误写入 publish-error.txt，不改动任何文件
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, unlinkSync } from 'node:fs';
 import { join, dirname, relative, basename } from 'node:path';
@@ -17,7 +17,19 @@ if (!issueFile) { console.error('缺少 issue.json 路径'); process.exit(2); }
 
 const issue = JSON.parse(readFileSync(issueFile, 'utf8'));
 const number = issue.number;
-const maintainers = (process.env.MAINTAINERS || 'Covidpp').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+
+// 合并环境变量 MAINTAINERS 与 admins.json 里的管理员名单
+const adminSet = new Set(
+  (process.env.MAINTAINERS || 'Covidpp').split(',').map(s => s.trim().toLowerCase()).filter(Boolean)
+);
+const adminsFile = join(ROOT, 'admins.json');
+if (existsSync(adminsFile)) {
+  try {
+    const cfg = JSON.parse(readFileSync(adminsFile, 'utf8'));
+    for (const a of cfg.admins || []) adminSet.add(String(a).trim().toLowerCase());
+  } catch { /* ignore malformed admins.json */ }
+}
+
 const me = String(actor).toLowerCase();
 const today = new Date().toISOString().slice(0, 10);
 
@@ -73,7 +85,7 @@ if (/^---\n[\s\S]*?\n---/.test(body)) die('正文不需要再写 Frontmatter，�
 body = body.replace(/\r\n/g, '\n').replace(/^---$/gm, '***').trim() + '\n';
 
 if (type === 'update') {
-  /* ── 修正现有词条 ── */
+  /* ── 修正现有词条（所有人可编辑并自动上线，大幅删改自动标预警） ── */
   const target = clean(form.target);
   if (!target) die('修正现有词条时需要填写要修正的词条');
   const raw = decodeURIComponent(target.match(/#\/docs\/([^\s/?#]+)/)?.[1] || target).replace(/\.md$/i, '').replace(/^.*docs\//, '');
@@ -85,22 +97,23 @@ if (type === 'update') {
   if (!file) die(`找不到词条「${id}」。请在「要修正的词条」里填写词条链接（形如 https://covidpp.github.io/sufe-wiki/#/docs/词条id）或文件名`);
 
   const src = readFileSync(file, 'utf8');
-  const { meta, bodyStart } = parseFrontmatter(src, m => die('目标词条文件损坏：' + m));
+  const { meta, body: oldBody, bodyStart } = parseFrontmatter(src, m => die('目标词条文件损坏：' + m));
   const owners = list(meta.contributors).map(String).map(s => s.toLowerCase());
-  const isAuthor = String(meta.author_github || '').toLowerCase() === me || owners.includes(me);
-  const isMaintainer = maintainers.includes(me);
-  if (!isAuthor && !isMaintainer) {
-    finish({ mode: 'review', id, path: relative(ROOT, file).split('\\').join('/'), issue: number });
-    process.exit(0);
+  const isAdmin = adminSet.has(me);
+
+  if (!isAdmin && title && title !== clean(meta.title).replace(/\s+/g, ' ')) {
+    die('修正投稿只能修改正文，不能更改标题（如需改标题请联系管理员）');
   }
-  if (!isMaintainer && title && title !== clean(meta.title).replace(/\s+/g, ' ')) {
-    die('修正投稿只能修改正文，不能更改标题（如需改标题请联系维护者）');
-  }
+
+  // 检测潜在破坏/恶意删除：正文净减少超过 35% 且减少超过 200 字
+  const oldLen = oldBody.trim().length;
+  const newLen = body.trim().length;
+  const dropRatio = oldLen > 0 ? (oldLen - newLen) / oldLen : 0;
+  const risk = (dropRatio > 0.35 && (oldLen - newLen) > 200) ? 'high' : 'normal';
 
   const rel = relative(ROOT, file).split('\\').join('/');
   let head = src.replace(/\r\n/g, '\n').slice(0, bodyStart).replace(/^updated:.*$/m, 'updated: ' + today);
-  if (isAuthor && !owners.includes(me) && me) {
-    // 通过 author_github 认定的作者：把 GitHub 账号补进署名，之后凭账号即可继续修正
+  if (me && !owners.includes(me)) {
     head = head.replace(/^(contributors:\n(?:[ \t]+-.*\n?)*)/m, (m0, block) => block.trimEnd() + '\n  - ' + quote(actor) + '\n');
   }
   writeFileSync(file, head + body);
@@ -109,7 +122,10 @@ if (type === 'update') {
     rollback([rel]);
     die('修正后的内容未通过校验：\n' + (check.stdout + check.stderr).split('\n').filter(l => l.includes('✗')).slice(0, 5).join('\n'));
   }
-  finish({ mode: 'update', id, path: rel, issue: number });
+  finish({
+    mode: 'update', id, path: rel, issue: number, risk,
+    oldLen, newLen, dropPercent: Math.round(dropRatio * 100)
+  });
   process.exit(0);
 }
 
@@ -143,22 +159,22 @@ if (summary) fm.push('summary: ' + quote(summary.slice(0, 200)));
 if (tags.length) fm.push('tags:', ...tags.map(t => '  - ' + quote(t)));
 fm.push('---', '', '');
 
-  const navFile = join(ROOT, 'nav.json');
-  const nav = JSON.parse(readFileSync(navFile, 'utf8'));
-  const section = nav.sections.find(s => s.label === category);
-  section.order = section.order || [];
-  section.order.push(id);
-  const todoIdx = (section.todos || []).findIndex(t => t.label === subcategory);
-  if (todoIdx >= 0) section.todos.splice(todoIdx, 1); // 该占位条目已有正式词条
+const navFile = join(ROOT, 'nav.json');
+const nav = JSON.parse(readFileSync(navFile, 'utf8'));
+const section = nav.sections.find(s => s.label === category);
+section.order = section.order || [];
+section.order.push(id);
+const todoIdx = (section.todos || []).findIndex(t => t.label === subcategory);
+if (todoIdx >= 0) section.todos.splice(todoIdx, 1); // 该占位条目已有正式词条
 
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(navFile, JSON.stringify(nav, null, 2) + '\n');
-  writeFileSync(file, fm.join('\n') + body);
+mkdirSync(dirname(file), { recursive: true });
+writeFileSync(navFile, JSON.stringify(nav, null, 2) + '\n');
+writeFileSync(file, fm.join('\n') + body);
 
-  const check = spawnSync('node', [join(ROOT, 'scripts/build.mjs')], { encoding: 'utf8' });
-  if (check.status !== 0) {
-    rollback(['nav.json']);
-    if (existsSync(file)) unlinkSync(file);
-    die('投稿内容未通过校验：\n' + (check.stdout + check.stderr).split('\n').filter(l => l.includes('✗')).slice(0, 5).join('\n'));
-  }
-  finish({ mode: 'create', id, path: rel, issue: number });
+const check = spawnSync('node', [join(ROOT, 'scripts/build.mjs')], { encoding: 'utf8' });
+if (check.status !== 0) {
+  rollback(['nav.json']);
+  if (existsSync(file)) unlinkSync(file);
+  die('投稿内容未通过校验：\n' + (check.stdout + check.stderr).split('\n').filter(l => l.includes('✗')).slice(0, 5).join('\n'));
+}
+finish({ mode: 'create', id, path: rel, issue: number, risk: 'normal', dropPercent: 0 });

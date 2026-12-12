@@ -1,0 +1,126 @@
+name: Admin Audit & Rollback
+
+# 管理员审核与单词条回滚：
+#   方式 1：在词条投稿/编辑 Issue 下回复：
+#     /approve                    → 审核通过，关闭 Issue
+#     /rollback                   → 一键回滚本次修改
+#     /rollback <分支名或Commit>   → 将该词条精准回滚到任意历史版本
+#   方式 2：在 Actions 页面手动触发（workflow_dispatch），指定词条与目标分支/Commit
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      entry_id:
+        description: '词条 ID（例如 webvpn-guide）或文件路径'
+        required: true
+      target_ref:
+        description: '回滚目标分支名（如 edit/webvpn-guide/issue-12-...）或 Commit SHA'
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: publish-submission
+  cancel-in-progress: false
+
+jobs:
+  audit_or_rollback:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.comment.body, '/approve') ||
+      startsWith(github.event.comment.body, '/rollback')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ACTOR: ${{ github.actor }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 校验管理员权限
+        run: |
+          IS_ADMIN=$(node -e "
+            const cfg = JSON.parse(require('fs').readFileSync('admins.json', 'utf8'));
+            const list = (cfg.admins || []).map(s => String(s).toLowerCase());
+            console.log(list.includes(process.env.ACTOR.toLowerCase()) ? 'true' : 'false');
+          ")
+          if [ "$IS_ADMIN" != "true" ]; then
+            if [ "${{ github.event_name }}" = "issue_comment" ]; then
+              gh issue comment "${{ github.event.issue.number }}" --body "❌ @${ACTOR} 没有管理员权限，无法执行审核或回滚操作（需在 \`admins.json\` 中授权）。"
+            fi
+            echo "非管理员，已拦截"
+            exit 1
+          fi
+
+      - name: 处理 /approve 指令
+        if: github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '/approve')
+        run: |
+          NUM="${{ github.event.issue.number }}"
+          gh label create audited --color 0e8a16 --description "管理员已审核通过" --force
+          gh issue edit "$NUM" --remove-label pending-audit || true
+          gh issue edit "$NUM" --remove-label alert-vandalism || true
+          gh issue edit "$NUM" --add-label audited
+          gh issue close "$NUM" --comment "✅ 管理员 @${ACTOR} 已审核通过，归档关闭。"
+
+      - name: 执行词条回滚并重新上线
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.event.comment.body, '/rollback')
+        run: |
+          git fetch origin "+refs/heads/*:refs/remotes/origin/*"
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            ENTRY="${{ inputs.entry_id }}"
+            TARGET="${{ inputs.target_ref }}"
+          else
+            NUM="${{ github.event.issue.number }}"
+            gh api "repos/${{ github.repository }}/issues/$NUM/comments" > comments.json
+            eval "$(node -e "
+              const cs = JSON.parse(require('fs').readFileSync('comments.json', 'utf8'));
+              let meta = null;
+              for (const c of cs) {
+                const m = String(c.body || '').match(/<!-- sufe-wiki-meta (\{.*?\}) -->/);
+                if (m) meta = JSON.parse(m[1]);
+              }
+              if (!meta) { console.error('未找到词条元数据'); process.exit(1); }
+              const cmd = (process.env.CMD || '').trim().split(/\s+/);
+              const target = cmd[1] || meta.before;
+              console.log('ENTRY=' + JSON.stringify(meta.path));
+              console.log('TARGET=' + JSON.stringify(target));
+            " CMD="${{ github.event.comment.body }}")"
+          fi
+
+          node scripts/rollback.mjs "$ENTRY" "$TARGET"
+
+          git config user.name "sufe-wiki-bot"
+          git config user.email "41898282+users.noreply.github.com"
+          git add -A docs nav.json
+
+          if git diff --cached --quiet; then
+            echo "文件内容与目标版本一致，无需提交"
+            exit 0
+          fi
+
+          TS=$(date -u +%Y%m%d-%H%M%S)
+          SAFE_ID=$(basename "$ENTRY" .md | tr -cs 'a-zA-Z0-9._-' '-' | sed 's/^-//;s/-$//')
+          RB_BRANCH="rollback/${SAFE_ID}/${TS}"
+
+          git commit -m "revert(${SAFE_ID}): rollback to ${TARGET} by @${ACTOR}"
+          git branch "$RB_BRANCH" HEAD
+          git push origin main "$RB_BRANCH"
+          gh workflow run deploy.yml --ref main
+
+          if [ "${{ github.event_name }}" = "issue_comment" ]; then
+            gh label create rolled-back --color b60205 --description "已被管理员回滚" --force
+            gh issue edit "$NUM" --remove-label pending-audit || true
+            gh issue edit "$NUM" --remove-label alert-vandalism || true
+            gh issue edit "$NUM" --add-label rolled-back
+            gh issue close "$NUM" --comment "⏪ 管理员 @${ACTOR} 已将 \`${ENTRY}\` 回滚至 \`${TARGET}\`（回滚快照分支：\`${RB_BRANCH}\`），站点正在重新部署。"
+          fi

@@ -641,6 +641,15 @@ function viewDoc(id) {
   const links = (a.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
   const chAttr = String(a.md || '').replace(/\s+/g, '').length;
   const mins = Math.max(1, Math.round(chAttr / 400));
+  const editUrl = 'https://github.com/Covidpp/sufe-wiki/issues/new?' + new URLSearchParams({
+    template: 'article-submission.yml',
+    type: '修正现有词条',
+    category: a.category,
+    subcategory: a.subcategory,
+    title: a.title,
+    target: a.id
+  }).toString();
+  const historyUrl = 'https://github.com/Covidpp/sufe-wiki/commits/main/' + encodeURI(a.path);
   return `<article>
     <div class="crumb"><a href="#/">首页</a><span class="sep">/</span><span>${esc(a.category)}</span><span class="sep">/</span><span>${esc(a.subcategory)}</span></div>
     <h1 class="doc-t">${esc(a.title)}</h1>
@@ -653,7 +662,8 @@ function viewDoc(id) {
     <div class="prose">${renderMd(a.md, new URL(a.path, document.baseURI).href)}</div>
     <div class="doc-src">
       <span>官方参考：</span>${links || '<span>暂无</span>'}
-      <a href="https://github.com/Covidpp/sufe-wiki/issues/new?template=article-submission.yml" target="_blank" rel="noopener">内容有误？提交反馈</a>
+      <a href="${esc(editUrl)}" target="_blank" rel="noopener">编辑此词条</a>
+      <a href="${esc(historyUrl)}" target="_blank" rel="noopener">历史版本</a>
     </div>
     ${docFooterNav(id)}
   </article>`;
@@ -761,9 +771,8 @@ tags:
 
 ## 上线规则
 
-- **新词条上传即上线**：不需要等待审核，机器人自动生成文件并发布。
-- **只能上传，不能改别人的**：你可以随时新增词条，也可以修正自己投稿的词条；修正他人词条会进入维护者审核，不会自动生效。
-- **修改权保留**：词条的作者本人和仓库维护者始终拥有修改权。
+- **编辑与投稿均自动上线**：所有同学均可新增或编辑词条，校验通过后自动发布，并自动为本次修改建立独立的 Git 历史分支。
+- **管理员巡检与回滚**：每次修改均支持追溯；如遇破坏词条或恶意删除，管理员可在 Issue 中一键回滚该词条至任意历史版本。
 
 ## 提交流程
 
@@ -773,7 +782,7 @@ tags:
 2. 填写大分区、小分区、标题与正文。贡献者留空时使用你的 GitHub 账号。
 3. 提交后机器人自动生成 Markdown 文件并发布，**约 1–3 分钟上线**，Issue 会自动关闭并附上词条链接。
 
-修正词条时，投稿类型选「修正现有词条」并粘贴词条链接。用提交时的同一个 GitHub 账号提交，修正会自动生效；否则会进入维护者审核。
+修正词条时，可直接点击词条底部的「编辑此词条」，或选择「修正现有词条」并填写词条链接。校验通过后自动上线并生成历史分支。
 
 ### 方式二：Pull Request（熟悉 Git 的同学）
 

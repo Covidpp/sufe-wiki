@@ -1,9 +1,9 @@
 name: Publish submission
 
-# 投稿 Issue 自动上线：
-#   新词条        → 生成 docs/ 文件、登记 nav.json、提交并触发发布，关闭 Issue 并附链接
-#   修正本人词条   → 替换正文后同样自动发布
-#   修正他人词条   → 不改动文件，打上 needs-review 标签交给维护者
+# 投稿/编辑 Issue 自动上线 + 为每次修改建立独立 Git 分支 + 审计预警：
+#   新词条        → 生成 docs/ 文件、登记 nav.json、建快照分支、推送并上线
+#   修正现有词条   → 所有用户均可编辑，校验通过后建快照分支、推送并上线
+#                    若检测到大幅删改，打上 alert-vandalism 标签供管理员优先审核
 #   内容不合规     → 打上 invalid 标签并在 Issue 中说明原因
 on:
   issues:
@@ -40,7 +40,14 @@ jobs:
         run: |
           gh api "repos/${{ github.repository }}/issues/$NUMBER" > issue.json
           node scripts/issue-to-doc.mjs issue.json "$ACTOR"
-          node -e "const r=JSON.parse(require('fs').readFileSync('publish-result.json','utf8'));console.log('mode='+r.mode);console.log('id='+r.id)" >> "$GITHUB_OUTPUT"
+          node -e "
+            const r = JSON.parse(require('fs').readFileSync('publish-result.json', 'utf8'));
+            console.log('mode=' + r.mode);
+            console.log('id=' + r.id);
+            console.log('path=' + r.path);
+            console.log('risk=' + (r.risk || 'normal'));
+            console.log('drop=' + (r.dropPercent || 0));
+          " >> "$GITHUB_OUTPUT"
 
       - name: 内容不合规，退回投稿
         if: failure()
@@ -56,28 +63,73 @@ jobs:
           } > comment.md
           gh issue comment "$NUMBER" --body-file comment.md
 
-      - name: 修正他人词条，等待维护者审核
-        if: success() && steps.pub.outputs.mode == 'review'
-        run: |
-          gh label create needs-review --color fbca04 --description "修正他人词条，待维护者审核" --force
-          gh issue edit "$NUMBER" --add-label needs-review
-          gh issue comment "$NUMBER" --body "已收到对「${{ steps.pub.outputs.id }}」的修正。这不是你提交的词条，按规则需要维护者审核后才会生效，请耐心等待。"
-
-      - name: 提交并触发发布
+      - name: 提交到 main 并为本次修改建立独立分支
+        id: git
         if: success() && (steps.pub.outputs.mode == 'create' || steps.pub.outputs.mode == 'update')
         run: |
           git config user.name "sufe-wiki-bot"
           git config user.email "41898282+users.noreply.github.com"
-          git add docs nav.json
-          git commit -m "docs: 来自 #$NUMBER 的投稿（${{ steps.pub.outputs.mode }}）"
-          git push
 
-      - name: 关闭 Issue 并附上线链接
+          BEFORE_SHA=$(git rev-parse HEAD)
+          git add docs nav.json
+          git commit -m "docs(${{ steps.pub.outputs.id }}): #$NUMBER by @$ACTOR (${{ steps.pub.outputs.mode }})"
+          AFTER_SHA=$(git rev-parse HEAD)
+
+          TS=$(date -u +%Y%m%d-%H%M%S)
+          SAFE_ID=$(echo "${{ steps.pub.outputs.id }}" | tr -cs 'a-zA-Z0-9._-' '-' | sed 's/^-//;s/-$//')
+          BRANCH="edit/${SAFE_ID}/issue-${NUMBER}-${TS}"
+
+          git branch "$BRANCH" "$AFTER_SHA"
+          git push origin main "$BRANCH"
+
+          echo "before=$BEFORE_SHA" >> "$GITHUB_OUTPUT"
+          echo "after=$AFTER_SHA" >> "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: 打审计标签、附上线链接并触发部署
         if: success() && (steps.pub.outputs.mode == 'create' || steps.pub.outputs.mode == 'update')
         run: |
           gh label create published --color 2ea44f --description "已自动上线" --force
-          gh issue edit "$NUMBER" --add-label published
-          gh issue close "$NUMBER" --comment "✅ 已上线：${SITE}#/docs/${{ steps.pub.outputs.id }}
+          gh label create pending-audit --color fbca04 --description "已上线，待管理员巡检" --force
+          LABELS="published,pending-audit"
+          RISK_NOTE=""
 
-          站点正在部署，约 1–3 分钟后可以访问。之后如需修改，请用同一个 GitHub 账号再次提交「修正现有词条」；修正会自动生效。"
+          if [ "${{ steps.pub.outputs.risk }}" = "high" ]; then
+            gh label create alert-vandalism --color d73a49 --description "大幅删改预警，请优先审核" --force
+            LABELS="${LABELS},alert-vandalism"
+            RISK_NOTE=$'\n> ⚠️ **高危预警**：本次修改导致正文净减少约 '"${{ steps.pub.outputs.drop }}"$'%，请管理员优先核查是否恶意删除。\n'
+          fi
+
+          gh issue edit "$NUMBER" --add-label "$LABELS"
+
+          META=$(node -e "console.log(JSON.stringify({
+            id: process.env.E_ID, path: process.env.E_PATH,
+            before: process.env.E_BEFORE, after: process.env.E_AFTER,
+            branch: process.env.E_BRANCH, mode: process.env.E_MODE
+          }))" \
+            E_ID="${{ steps.pub.outputs.id }}" \
+            E_PATH="${{ steps.pub.outputs.path }}" \
+            E_BEFORE="${{ steps.git.outputs.before }}" \
+            E_AFTER="${{ steps.git.outputs.after }}" \
+            E_BRANCH="${{ steps.git.outputs.branch }}" \
+            E_MODE="${{ steps.pub.outputs.mode }}")
+
+          cat <<EOF > reply.md
+          ✅ 已自动上线：${SITE}#/docs/${{ steps.pub.outputs.id }}
+          ${RISK_NOTE}
+          站点正在部署，约 1–3 分钟后可访问最新内容。
+
+          - **本次快照分支**：\`${{ steps.git.outputs.branch }}\`
+          - **变更对比（Diff）**：https://github.com/${{ github.repository }}/compare/${{ steps.git.outputs.before }}...${{ steps.git.outputs.after }}
+          - **修改前 Commit**：\`${{ steps.git.outputs.before }}\`
+
+          **管理员审核指令**（直接在本 Issue 下回复）：
+          - \`/approve\`：确认无误，标记已审核并关闭 Issue
+          - \`/rollback\`：回滚本次修改（恢复到修改前状态）
+          - \`/rollback <分支名或Commit>\`：将该词条回滚到任意历史版本
+
+          <!-- sufe-wiki-meta ${META} -->
+          EOF
+
+          gh issue comment "$NUMBER" --body-file reply.md
           gh workflow run deploy.yml --ref main
