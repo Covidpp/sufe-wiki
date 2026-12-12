@@ -69,7 +69,7 @@ body:
       description: 可选。2–5 个关键词，用逗号分隔
       placeholder: 图书馆, 预约
   - type: textarea
-    id: body
+    id: content
     attributes:
       label: 正文（Markdown）
       description: 只写正文，不要重复 Frontmatter。建议从二级标题 ## 开始，并附上官方来源链接

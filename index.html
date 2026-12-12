@@ -1172,7 +1172,7 @@ function bindPage() {
       summary: draft.summary.trim(),
       tags: draft.tags.trim()
     };
-    const withBody = new URLSearchParams({ ...baseParams, body: draft.md.trim() });
+    const withBody = new URLSearchParams({ ...baseParams, content: draft.md.trim() });
     const fullUrl = 'https://github.com/Covidpp/sufe-wiki/issues/new?' + withBody.toString();
     if (fullUrl.length <= 7500) {
       window.open(fullUrl, '_blank', 'noopener');
