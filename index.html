@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>SUFE Wiki · 上海财经大学校园百科</title>
 <meta name="description" content="SUFE Wiki 是一个面向上海财经大学师生的开放式校园百科平台，整合本科生学习、研究生科研、生活服务与信息服务指南。" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content="#811C21" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SUFE Wiki" />
 <meta property="og:title" content="SUFE Wiki · 上海财经大学校园百科" />
 <meta property="og:description" content="面向上海财经大学师生的开放式校园百科平台。" />
 <meta property="og:url" content="https://covidpp.github.io/sufe-wiki/" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232459A0'/%3E%3Cpath d='M9 10.5h6.2c1 0 1.8.8 1.8 1.8v9.2H10.8A1.8 1.8 0 0 1 9 19.7V10.5Z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M23 10.5h-4.2c-1 0-1.8.8-1.8 1.8v9.2h4.2c1 0 1.8-.8 1.8-1.8V10.5Z' fill='%23fff' opacity='.65'/%3E%3C/svg%3E" />
+<link rel="icon" href="assets/sufe-emblem.png" type="image/png" />
 <style>
   :root{
     --nav-h:64px; --sidebar-w:272px; --aside-w:224px; --content-w:736px;
-    --brand:#2459A0; --brand-2:#2D67B0; --brand-soft:rgba(36,89,160,.09);
-    --btn-p:#2459A0; --btn-p-h:#2D67B0;
-    --bg:#ffffff; --bg-alt:#f7f8fa; --bg-soft:#f5f7fa;
-    --border:#e5e7eb; --divider:#eef0f3;
-    --text-1:#2c3138; --text-2:#5d6572; --text-3:#8d949f;
-    --nav-bg:rgba(255,255,255,.86);
-    --code-bg:rgba(36,89,160,.07); --code-text:#1d4d8c;
+    --brand:#811C21; --brand-2:#9B2329; --brand-soft:rgba(129,28,33,.08);
+    --btn-p:#811C21; --btn-p-h:#9B2329;
+    --bg:#ffffff; --bg-alt:#fcfafa; --bg-soft:#f9f4f4;
+    --border:#eadede; --divider:#f0e8e8;
+    --text-1:#2c2627; --text-2:#5e5456; --text-3:#8f8486;
+    --nav-bg:rgba(255,255,255,.92);
+    --code-bg:rgba(129,28,33,.07); --code-text:#73181D;
     --pre-bg:#1f2430; --pre-text:#e6e9ef;
     --shadow-1:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.05);
     --shadow-2:0 12px 32px rgba(16,24,40,.10),0 2px 8px rgba(16,24,40,.06);
@@ -30,13 +30,13 @@
     --mono:"SFMono-Regular",Menlo,Consolas,"JetBrains Mono","Cascadia Mono",monospace;
   }
   html.dark{
-    --brand:#79ADE8; --brand-2:#64A1E6; --brand-soft:rgba(100,161,230,.14);
-    --btn-p:#2b5f9e; --btn-p-h:#3571b5;
-    --bg:#17181c; --bg-alt:#1c1d22; --bg-soft:#202127;
-    --border:#31333a; --divider:#2a2c32;
-    --text-1:#dfe2e8; --text-2:#9aa1ad; --text-3:#6f7681;
-    --nav-bg:rgba(23,24,28,.86);
-    --code-bg:rgba(121,173,232,.12); --code-text:#a9cbef;
+    --brand:#E56B70; --brand-2:#EE8286; --brand-soft:rgba(229,107,112,.14);
+    --btn-p:#9B2329; --btn-p-h:#B42B32;
+    --bg:#171516; --bg-alt:#1d1a1b; --bg-soft:#231f20;
+    --border:#362f31; --divider:#2d2729;
+    --text-1:#e6e1e2; --text-2:#a89ea0; --text-3:#7a7072;
+    --nav-bg:rgba(23,21,22,.90);
+    --code-bg:rgba(229,107,112,.13); --code-text:#F2A3A6;
     --pre-bg:#111318; --pre-text:#dfe2e8;
     --shadow-1:0 1px 2px rgba(0,0,0,.3);
     --shadow-2:0 14px 36px rgba(0,0,0,.5);
@@ -51,11 +51,12 @@
 
   /* ── Top nav ───────────────────────────── */
   .nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;background:var(--nav-bg);
-    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--divider)}
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-top:3px solid var(--brand);border-bottom:1px solid var(--divider)}
   .nav-in{max-width:1440px;height:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:6px}
   .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 4px 0;border-radius:6px;flex:none}
-  .brand-mark{width:28px;height:28px;border-radius:7px;background:linear-gradient(150deg,#2d67b0,#2459a0);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(36,89,160,.35);flex:none}
-  .brand-mark svg{width:16px;height:16px;color:#fff}
+  .brand-mark{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+  .brand-mark img{width:34px;height:34px;object-fit:contain;display:block}
+  html.dark .brand-mark img{filter:brightness(1.55) saturate(1.15)}
   .brand-tx{display:flex;flex-direction:column;line-height:1.15}
   .brand-name{font-size:15px;font-weight:650;letter-spacing:-.01em}
   .brand-sub{font-size:11px;color:var(--text-3);font-weight:500;margin-top:2px}
@@ -125,7 +126,7 @@
   .prose ul,.prose ol{margin:14px 0;padding-left:22px}
   .prose li{margin:7px 0}
   .prose li::marker{color:var(--text-3)}
-  .prose a{color:var(--brand);border-bottom:1px solid rgba(36,89,160,.28)}
+  .prose a{color:var(--brand);border-bottom:1px solid rgba(129,28,33,.30)}
   .prose a:hover{border-bottom-color:var(--brand)}
   .prose strong{font-weight:650}
   .prose hr{border:0;border-top:1px solid var(--divider);margin:28px 0}
@@ -182,8 +183,8 @@
   .hero .lede{font-size:15.5px;color:var(--text-2);max-width:640px;margin:0 auto;line-height:1.75}
   .hero-act{display:flex;justify-content:center;gap:12px;margin:30px 0 8px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:600;transition:all .15s}
-  .btn-p{background:var(--btn-p);color:#fff;box-shadow:0 1px 2px rgba(36,89,160,.3)}
-  .btn-p:hover{background:var(--btn-p-h);box-shadow:0 4px 14px rgba(36,89,160,.28)}
+  .btn-p{background:var(--btn-p);color:#fff;box-shadow:0 1px 2px rgba(129,28,33,.3)}
+  .btn-p:hover{background:var(--btn-p-h);box-shadow:0 4px 14px rgba(129,28,33,.28)}
   .btn-s{background:var(--bg);color:var(--text-1);border:1px solid var(--border)}
   .btn-s:hover{border-color:var(--brand);color:var(--brand)}
   .btn svg{width:15px;height:15px}
@@ -314,7 +315,7 @@
     </button>
     <a class="brand" href="#/" aria-label="SUFE Wiki 首页">
       <span class="brand-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z" opacity=".75"/></svg>
+        <img src="assets/sufe-emblem.png" alt="上海财经大学校徽" />
       </span>
       <span class="brand-tx">
         <span class="brand-name">SUFE Wiki</span>
@@ -647,7 +648,9 @@ function viewDoc(id) {
     category: a.category,
     subcategory: a.subcategory,
     title: a.title,
-    target: a.id
+    target: a.id,
+    summary: a.summary || '',
+    tags: (a.tags || []).join(', ')
   }).toString();
   const historyUrl = 'https://github.com/Covidpp/sufe-wiki/commits/main/' + encodeURI(a.path);
   return `<article>
@@ -658,6 +661,7 @@ function viewDoc(id) {
       <span>更新于 ${esc(a.updated || '—')}</span>
       <span>约 ${mins} 分钟读完</span>
       <span class="tagline">${tags}</span>
+      <a href="${esc(editUrl)}" target="_blank" rel="noopener" style="margin-left:auto;color:var(--brand);font-weight:600">✎ 编辑此词条</a>
     </div>
     <div class="prose">${renderMd(a.md, new URL(a.path, document.baseURI).href)}</div>
     <div class="doc-src">

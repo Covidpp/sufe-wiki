@@ -99,10 +99,9 @@ if (type === 'update') {
   const src = readFileSync(file, 'utf8');
   const { meta, body: oldBody, bodyStart } = parseFrontmatter(src, m => die('目标词条文件损坏：' + m));
   const owners = list(meta.contributors).map(String).map(s => s.toLowerCase());
-  const isAdmin = adminSet.has(me);
-
-  if (!isAdmin && title && title !== clean(meta.title).replace(/\s+/g, ' ')) {
-    die('修正投稿只能修改正文，不能更改标题（如需改标题请联系管理员）');
+  // 所有词条全部开放修改权限（正文、标题、小分区、摘要、标签均可修改，管理员可随时回滚）
+  if (title && (title.length < 2 || title.length > 80)) {
+    die('标题长度需在 2–80 个字符之间');
   }
 
   // 检测潜在破坏/恶意删除：正文净减少超过 35% 且减少超过 200 字
@@ -112,11 +111,34 @@ if (type === 'update') {
   const risk = (dropRatio > 0.35 && (oldLen - newLen) > 200) ? 'high' : 'normal';
 
   const rel = relative(ROOT, file).split('\\').join('/');
-  let head = src.replace(/\r\n/g, '\n').slice(0, bodyStart).replace(/^updated:.*$/m, 'updated: ' + today);
-  if (me && !owners.includes(me)) {
-    head = head.replace(/^(contributors:\n(?:[ \t]+-.*\n?)*)/m, (m0, block) => block.trimEnd() + '\n  - ' + quote(actor) + '\n');
+  const nextContributors = [...list(meta.contributors).map(String)];
+  if (actor && !owners.includes(me)) nextContributors.push(actor);
+  const nextTitle = title || clean(meta.title).replace(/\s+/g, ' ');
+  const nextSub = subcategory || clean(meta.subcategory);
+  const nextSummary = summary || clean(meta.summary);
+  const nextTags = tags.length ? tags : list(meta.tags).map(String);
+  const nextLinks = list(meta.official_links).filter(l => l && (l.label || l.url));
+
+  const fm = ['---',
+    'category: ' + clean(meta.category),
+    'subcategory: ' + quote(nextSub || '未分类'),
+    'title: ' + quote(nextTitle),
+    'nav: ' + quote(nextTitle),
+    'contributors:',
+    ...nextContributors.map(c => '  - ' + quote(c))];
+  if (meta.author_github) fm.push('author_github: ' + String(meta.author_github));
+  fm.push('updated: ' + today);
+  if (nextSummary) fm.push('summary: ' + quote(nextSummary.slice(0, 200)));
+  if (nextTags.length) fm.push('tags:', ...nextTags.map(t => '  - ' + quote(t)));
+  if (nextLinks.length) {
+    fm.push('official_links:');
+    for (const l of nextLinks) {
+      fm.push('  - label: ' + quote(l.label || ''));
+      fm.push('    url: ' + quote(l.url || ''));
+    }
   }
-  writeFileSync(file, head + body);
+  fm.push('---', '', '');
+  writeFileSync(file, fm.join('\n') + body);
   const check = spawnSync('node', [join(ROOT, 'scripts/build.mjs')], { encoding: 'utf8' });
   if (check.status !== 0) {
     rollback([rel]);
